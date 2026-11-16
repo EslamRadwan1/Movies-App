@@ -1,0 +1,114 @@
+import DesktopNav from "./DesktopNav";
+import {
+  CalendarDays,
+  CirclePlay,
+  Clapperboard,
+  Play,
+  Star,
+  TextAlignJustify,
+  Tv,
+} from "lucide-react";
+import ThemeToggle from "../ThemeToggle";
+import useOpen from "../../hooks/useOpen";
+import ProfilePopup from "../profile/ProfilePopup";
+import ProfileAvatar from "../profile/ProfileAvatar";
+import { useState } from "react";
+import SearchBtn from "./SearchBtn";
+import MobileNav from "./MobileNav";
+import Logo from "../Logo";
+
+const moviesList = [
+  {
+    name: "Now Playing",
+    path: "/movies/now-playing",
+    icon: <Play size={16} />,
+  },
+  {
+    name: "Popular",
+    path: "/movies/popular",
+    icon: <Clapperboard size={16} />,
+  },
+  { name: "Top Rated", path: "/movies/top-rated", icon: <Star size={16} /> },
+  {
+    name: "Upcoming",
+    path: "/movies/upcoming",
+    icon: <CalendarDays size={16} />,
+  },
+];
+const tvShowsList = [
+  {
+    name: "Airing Today",
+    path: "/tv-shows/airing-today",
+    icon: <CirclePlay size={16} />,
+  },
+  { name: "On The Air", path: "/tv-shows/on-the-air", icon: <Tv size={16} /> },
+  {
+    name: "Popular",
+    path: "/tv-shows/popular",
+    icon: <Clapperboard size={16} />,
+  },
+  { name: "Top Rated", path: "/tv-shows/top-rated", icon: <Star size={16} /> },
+];
+
+export default function Navbar() {
+  const { isOpen, handleClick, handleOpen, handleClose } = useOpen();
+  const [isSideMenuOpen, setIsSideMenuOpen] = useState(false);
+  const handleSideMenuOpen = () => setIsSideMenuOpen((prev) => !prev);
+  const handleSideMenuClose = () => setIsSideMenuOpen(false);
+
+  return (
+    <div className="container mx-auto px-5 h-full flex items-center justify-between">
+      <div className="flex items-center gap-2.5">
+        {/* Burger Icon [Mobile] */}
+        <div
+          onClick={handleSideMenuOpen}
+          className="space-y-1 p-3 text-muted-foreground cursor-pointer group"
+          aria-label="Side Menu Icon"
+        >
+          <TextAlignJustify size={30} strokeWidth={3} />
+        </div>
+
+        {/* Barnd Logo */}
+        <Logo />
+      </div>
+
+      {/* Mobile Navigation */}
+      <MobileNav
+        moviesList={moviesList}
+        tvShowsList={tvShowsList}
+        isMenuOpen={isSideMenuOpen}
+        closeMenu={handleSideMenuClose}
+      />
+
+      {/* Desktop Navigation */}
+      <DesktopNav moviesList={moviesList} tvShowsList={tvShowsList} />
+
+      {/* Search & ThemeToggle & Profile */}
+      <div className="flex items-center relative h-full">
+        {/* Search */}
+        <SearchBtn />
+
+        {/* Theme Toggle */}
+        <div className="size-11 text-muted-foreground cursor-pointer transition-all duration-300 hover:text-accent">
+          <ThemeToggle />
+        </div>
+
+        {/* Profile */}
+        <div
+          className="hidden h-full md:flex md:flex-row-reverse md:items-center md:gap-4"
+          onMouseEnter={handleOpen}
+          onMouseLeave={handleClose}
+        >
+          {/* Avatar */}
+          <ProfileAvatar onClick={handleClick} />
+          {/* Profile Popup */}
+          {isOpen && (
+            <div className="absolute top-full right-0 w-full bg-surface border border-border rounded-b-md px-2 py-3 text-sm text-foreground">
+              <ProfilePopup />
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
