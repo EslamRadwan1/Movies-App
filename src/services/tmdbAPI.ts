@@ -1,5 +1,5 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
-import type { MoviewResponse } from "../types/movie";
+import type { TrendingAllResponse } from "../types/trending";
 
 const token =
   "eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiI4ZTk2NDBhNDg5M2U5ZWRmYWMxOWVhNTNiYWExZTkyNiIsIm5iZiI6MTc5NDI1MDk3Mi41NjQ5OTk4LCJzdWIiOiI2YWYyMThkYzFkNjFlYWVmNDAxNTUwNzYiLCJzY29wZXMiOlsiYXBpX3JlYWQiXSwidmVyc2lvbiI6MX0.lqkzqznohocnUCTWy486WEk-yKaIVS1cfY-cC2QDV9E";
@@ -15,11 +15,10 @@ export const tmdbApi = createApi({
   }),
   tagTypes: ["test"],
   endpoints: (builder) => ({
-    getTest: builder.query<MoviewResponse, void>({
-      query: () => "trending/movie/day?language=en-US",
-      providesTags: ["test"],
+    getTrendingAll: builder.query<TrendingAllResponse, void>({
+      query: () => "trending/all/week?language=en-US",
     }),
   }),
 });
 
-export const { useGetTestQuery } = tmdbApi;
+export const { useGetTrendingAllQuery } = tmdbApi;

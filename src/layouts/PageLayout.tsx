@@ -1,9 +1,10 @@
-import { useLayoutEffect } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import { Outlet, useParams } from "react-router-dom";
 import Navbar from "../components/navbar/Navbar";
 
 export default function PageLayout() {
   const { pathname } = useParams();
+  const [isInTop, setIsInTop] = useState(true);
 
   useLayoutEffect(() => {
     window.scrollTo({
@@ -11,13 +12,33 @@ export default function PageLayout() {
       behavior: "instant",
     });
   }, [pathname]);
+
+  useEffect(() => {
+    if (pathname !== undefined) {
+      setIsInTop(false);
+      return;
+    }
+    const handleScroll = () => {
+      if (window.scrollY <= 10) {
+        setIsInTop(true);
+      } else {
+        setIsInTop(false);
+      }
+    };
+    handleScroll();
+    window.addEventListener("scroll", handleScroll);
+
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [pathname]);
   return (
     <>
-      <header className="fixed top-0 z-50 w-full h-20 bg-surface/90 text-foreground border-b border-border backdrop-blur-xl drop-shadow-md">
+      <header
+        className={`fixed top-0 z-50 w-full h-20 text-foreground border-b transition-all duration-300 ${isInTop ? "border-transparent" : "bg-surface/50 border-border backdrop-blur-md drop-shadow-lg"}`}
+      >
         <Navbar />
       </header>
 
-      <main className="pt-20">
+      <main className="">
         <Outlet />
       </main>
     </>
