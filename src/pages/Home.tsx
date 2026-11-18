@@ -5,6 +5,7 @@ import TopRatedTvShows from "../components/home/TopRatedTvShows";
 import TrendingNow from "../components/home/TrendingNow";
 import TvShows from "../components/home/TvShows";
 import ComingSoon from "../components/home/ComingSoon";
+import PopularPersons from "../components/home/PopularPersons";
 
 export default function Home() {
   return (
@@ -16,6 +17,7 @@ export default function Home() {
       <TopRatedFilms />
       <TopRatedTvShows />
       <ComingSoon />
+      <PopularPersons />
     </>
   );
 }

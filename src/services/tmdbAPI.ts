@@ -2,6 +2,7 @@ import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 import type { TrendingAllResponse } from "../types/trending";
 import type { MoviesResponse } from "../types/movie";
 import type { TvShowResponse } from "../types/tvShow";
+import type { PersonResponse } from "../types/person";
 
 type pageArg = {
   page?: number;
@@ -41,8 +42,15 @@ export const tmdbApi = createApi({
         `tv/${category}?language=en-US&page=${page}`,
       providesTags: ["tv"],
     }),
+    getPopularPersons: builder.query<PersonResponse, pageArg>({
+      query: ({ page = 1 }) => `person/popular?language=en-US&page=${page}`,
+    }),
   }),
 });
 
-export const { useGetTrendingAllQuery, useGetMoviesQuery, useGetTvShowsQuery } =
-  tmdbApi;
+export const {
+  useGetTrendingAllQuery,
+  useGetMoviesQuery,
+  useGetTvShowsQuery,
+  useGetPopularPersonsQuery,
+} = tmdbApi;

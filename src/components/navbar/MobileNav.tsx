@@ -58,7 +58,7 @@ export default function MobileNav({
               listItems={[
                 {
                   name: "People",
-                  path: "/people",
+                  path: "/popular-people",
                   icon: <UsersRound size={16} />,
                 },
                 {
