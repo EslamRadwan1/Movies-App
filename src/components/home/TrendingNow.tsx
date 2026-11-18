@@ -6,7 +6,7 @@ import { useNavigate } from "react-router-dom";
 import MovieCard from "../ui/MovieCard";
 
 export default function TrendingNow() {
-  const { data, isLoading } = useGetTrendingAllQuery();
+  const { data, isLoading } = useGetTrendingAllQuery({ page: 1 });
   const navigate = useNavigate();
 
   return (
@@ -28,7 +28,11 @@ export default function TrendingNow() {
               (item) => item.media_type === "movie" || item.media_type === "tv",
             )
             .map((item) => (
-              <MovieCard key={item.id} item={item} />
+              <MovieCard
+                key={item.id}
+                item={item}
+                media_type={item.media_type}
+              />
             ))}
         </Slider>
       )}

@@ -4,7 +4,7 @@ import GridMotion from "../../ui/GridMotion";
 import SearchBar from "./SearchBar";
 
 export default function Hero() {
-  const { data, isLoading, isError } = useGetTrendingAllQuery();
+  const { data, isLoading, isError } = useGetTrendingAllQuery({});
   const imgsPath = data?.results
     .filter(
       (item) =>
@@ -21,7 +21,7 @@ export default function Hero() {
       "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
       "https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
     ];
-    
+
   if (isLoading) return <p>LOADING....</p>;
 
   return (

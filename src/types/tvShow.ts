@@ -3,20 +3,20 @@ import type { Response } from "./response";
 export type TvShow = {
   adult: boolean;
   backdrop_path: string | null;
+  first_air_date: string;
+  genre_ids: number[];
   id: number;
   name: string;
+  origin_country: string[];
   original_language: string;
   original_name: string;
   overview: string;
-  poster_path: string | null;
-  media_type: "tv";
-  genre_ids: number[];
   popularity: number;
-  first_air_date: string;
+  poster_path: string | null;
   vote_average: number;
   vote_count: number;
-  origin_country: string[];
-  softcore: boolean
+  softcore: boolean;
+  media_type?: "tv";
 };
 export type TvShowResponse = Response & {
   results: TvShow[];

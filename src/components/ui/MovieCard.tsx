@@ -4,6 +4,7 @@ import type { TvShow } from "../../types/tvShow";
 
 type MovieCardProps = {
   item: Movie | TvShow;
+  media_type?: "movie" | "tv";
 };
 
 const getReleaseYear = (dateString?: string): string => {
@@ -11,11 +12,17 @@ const getReleaseYear = (dateString?: string): string => {
   return dateString.split("-")[0];
 };
 
-export default function MovieCard({ item }: MovieCardProps) {
-  const title = item.media_type === "movie" ? item.title : item.name;
+export default function MovieCard({ item, media_type }: MovieCardProps) {
+  const title =
+    (item.media_type || media_type) === "movie"
+      ? (item as Movie).title
+      : (item as TvShow).name;
   const rowDate =
-    item.media_type === "movie" ? item.release_date : item.first_air_date;
+    (item.media_type || media_type) === "movie"
+      ? (item as Movie).release_date
+      : (item as TvShow).first_air_date;
   const year = getReleaseYear(rowDate);
+  
   return (
     <div className="group rounded-lg overflow-hidden cursor-pointer hover:drop-shadow-lg select-none">
       {/* Poster */}
@@ -29,7 +36,7 @@ export default function MovieCard({ item }: MovieCardProps) {
 
         {/* Badge */}
         <span className="absolute top-2.5 left-2.5 z-2 text-[10px] font-black uppercase bg-accent text-white px-2 py-0.5 rounded">
-          {item.media_type === "tv" ? "series" : "hd"}
+          {(item.media_type || media_type) === "tv" ? "series" : "hd"}
         </span>
         {/* +18 */}
         {item.adult && (
@@ -39,7 +46,7 @@ export default function MovieCard({ item }: MovieCardProps) {
         )}
 
         {/* Play Icon */}
-        <div className="invisible opacity-0 absolute top-1/2 left-1/2 -translate-1/2 z-2 bg-accent size-12 grid place-items-center rounded-full transition-all duration-300 group-hover:opacity-100 group-hover:visible">
+        <div className="invisible opacity-0 absolute top-1/2 left-1/2 -translate-1/2 z-2 bg-accent text-white size-12 grid place-items-center rounded-full transition-all duration-300 group-hover:opacity-100 group-hover:visible">
           <Play fill="currentColor" />
         </div>
 

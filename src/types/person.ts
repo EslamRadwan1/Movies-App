@@ -7,12 +7,12 @@ export type Person = {
   id: number;
   name: string;
   original_name: string;
-  media_type: "person";
   popularity: number;
   gender: number;
   known_for_department: string | null;
   profile_path: string | null;
   known_for: (Movie | TvShow)[];
+  media_type?: "person";
 };
 export type PersonResponse = Response & {
   results: Person[];
