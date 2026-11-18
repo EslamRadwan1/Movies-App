@@ -1,12 +1,16 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 import type { TrendingAllResponse } from "../types/trending";
 import type { MoviesResponse } from "../types/movie";
+import type { TvShowResponse } from "../types/tvShow";
 
 type pageArg = {
   page?: number;
 };
 type GetMoviesArgs = pageArg & {
   category: "now_playing" | "popular" | "top_rated" | "upcoming";
+};
+type GetTvShowsArgs = pageArg & {
+  category: "airing_today" | "on_the_air" | "popular" | "top_rated";
 };
 
 const token =
@@ -21,7 +25,7 @@ export const tmdbApi = createApi({
       return headers;
     },
   }),
-  tagTypes: ["trending", "movies"],
+  tagTypes: ["trending", "movies", "tv"],
   endpoints: (builder) => ({
     getTrendingAll: builder.query<TrendingAllResponse, pageArg>({
       query: ({ page = 1 }) => `trending/all/week?language=en-US&page=${page}`,
@@ -32,7 +36,13 @@ export const tmdbApi = createApi({
         `movie/${category}?language=en-US&page=${page}`,
       providesTags: ["movies"],
     }),
+    getTvShows: builder.query<TvShowResponse, GetTvShowsArgs>({
+      query: ({ category, page = 1 }) =>
+        `tv/${category}?language=en-US&page=${page}`,
+      providesTags: ["tv"],
+    }),
   }),
 });
 
-export const { useGetTrendingAllQuery, useGetMoviesQuery } = tmdbApi;
+export const { useGetTrendingAllQuery, useGetMoviesQuery, useGetTvShowsQuery } =
+  tmdbApi;

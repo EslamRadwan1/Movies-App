@@ -17,7 +17,7 @@ export default function SectionHeading({
         {/* icon */}
         {icon}
         {/* title */}
-        <h2 className="text-xl font-bold">{title}</h2>
+        <h2 className="text-xl font-bold mt-1">{title}</h2>
       </div>
       {/* Btn */}
       {withViewBtn && (
