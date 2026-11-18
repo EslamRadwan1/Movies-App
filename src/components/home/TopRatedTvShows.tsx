@@ -13,13 +13,13 @@ export default function TopRatedTvShows() {
   const navigate = useNavigate();
 
   return (
-    <section id="top-rated-films" className="section-settings">
+    <section id="top-rated-tv" className="section-settings">
       {/* Section Heading */}
       <SectionHeading
         icon={<Star strokeWidth={2.5} />}
         title="Top Rated Tv Shows"
         withViewBtn
-        onViewBtnClick={() => navigate("/movies/top-rated")}
+        onViewBtnClick={() => navigate("/tv-shows/top-rated")}
       />
 
       {isLoading ? (

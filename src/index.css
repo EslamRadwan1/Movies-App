@@ -187,6 +187,6 @@
 }
 @layer components {
   .section-settings {
-    @apply container mx-auto px-5 pt-20;
+    @apply container mx-auto px-5 pt-15;
   }
 }
