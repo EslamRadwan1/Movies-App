@@ -1,17 +1,17 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 import type { TrendingAllResponse } from "../types/trending";
-import type { MoviesResponse } from "../types/movie";
-import type { TvShowResponse } from "../types/tvShow";
+import type { MoviesResponse, TypesOfMovies } from "../types/movie";
+import type { TvShowResponse, TypesOfTvShows } from "../types/tvShow";
 import type { PersonResponse } from "../types/person";
 
 type pageArg = {
   page?: number;
 };
 type GetMoviesArgs = pageArg & {
-  category: "now_playing" | "popular" | "top_rated" | "upcoming";
+  category: TypesOfMovies;
 };
 type GetTvShowsArgs = pageArg & {
-  category: "airing_today" | "on_the_air" | "popular" | "top_rated";
+  category: TypesOfTvShows;
 };
 
 const token =
@@ -26,7 +26,7 @@ export const tmdbApi = createApi({
       return headers;
     },
   }),
-  tagTypes: ["trending", "movies", "tv"],
+  tagTypes: ["trending", "movies", "tv", "persons"],
   endpoints: (builder) => ({
     getTrendingAll: builder.query<TrendingAllResponse, pageArg>({
       query: ({ page = 1 }) => `trending/all/week?language=en-US&page=${page}`,
@@ -44,6 +44,7 @@ export const tmdbApi = createApi({
     }),
     getPopularPersons: builder.query<PersonResponse, pageArg>({
       query: ({ page = 1 }) => `person/popular?language=en-US&page=${page}`,
+      providesTags: ["persons"],
     }),
   }),
 });

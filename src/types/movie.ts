@@ -1,5 +1,11 @@
 import type { Response } from "./response";
 
+export type TypesOfMovies =
+  | "now_playing"
+  | "popular"
+  | "top_rated"
+  | "upcoming";
+
 export type Movie = {
   adult: boolean;
   backdrop_path: string | null;

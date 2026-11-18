@@ -19,7 +19,7 @@ export default function TopRatedTvShows() {
         icon={<Star strokeWidth={2.5} />}
         title="Top Rated Tv Shows"
         withViewBtn
-        onViewBtnClick={() => navigate("/tv-shows/top-rated")}
+        onViewBtnClick={() => navigate("/tv-shows/top_rated")}
       />
 
       {isLoading ? (

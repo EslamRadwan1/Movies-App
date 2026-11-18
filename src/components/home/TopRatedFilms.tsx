@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { useGetMoviesQuery } from "../../services/tmdbAPI";
 import Slider from "../ui/Slider";
 import MovieCard from "../ui/MovieCard";
+import type { TypesOfMovies } from "../../types/movie";
 
 export default function TopRatedFilms() {
   const { data, isLoading } = useGetMoviesQuery({
@@ -11,7 +12,8 @@ export default function TopRatedFilms() {
     page: 1,
   });
   const navigate = useNavigate();
-  
+  const pagePath: TypesOfMovies = "top_rated";
+
   return (
     <section id="top-rated-films" className="section-settings">
       {/* Section Heading */}
@@ -19,7 +21,7 @@ export default function TopRatedFilms() {
         icon={<Trophy strokeWidth={2.5} />}
         title="Top Rated Films"
         withViewBtn
-        onViewBtnClick={() => navigate("/movies/top-rated")}
+        onViewBtnClick={() => navigate(`/movies/${pagePath}`)}
       />
 
       {isLoading ? (

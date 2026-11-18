@@ -16,7 +16,7 @@ export default function PopularPersons() {
         icon={<UsersRound strokeWidth={2.5} />}
         title="Popular People"
         withViewBtn
-        onViewBtnClick={() => navigate("/popular-people")}
+        onViewBtnClick={() => navigate("/person/popular")}
       />
 
       {isLoading ? (

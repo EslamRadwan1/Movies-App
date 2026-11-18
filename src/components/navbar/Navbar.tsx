@@ -16,38 +16,78 @@ import { useState } from "react";
 import SearchBtn from "./SearchBtn";
 import MobileNav from "./MobileNav";
 import Logo from "../Logo";
+import type { TypesOfMovies } from "../../types/movie";
+import type { TypesOfTvShows } from "../../types/tvShow";
+
+type MoviesPathsType = {
+  nowPlaying: TypesOfMovies;
+  popular: TypesOfMovies;
+  topRated: TypesOfMovies;
+  upcoming: TypesOfMovies;
+};
+type TvPathsType = {
+  airingToday: TypesOfTvShows;
+  onTheAir: TypesOfTvShows;
+  popular: TypesOfTvShows;
+  topRated: TypesOfTvShows;
+};
+
+const moviesPaths: MoviesPathsType = {
+  nowPlaying: "now_playing",
+  popular: "popular",
+  topRated: "top_rated",
+  upcoming: "upcoming",
+};
+const tvShowsPaths: TvPathsType = {
+  airingToday: "airing_today",
+  onTheAir: "on_the_air",
+  popular: "popular",
+  topRated: "top_rated",
+};
 
 const moviesList = [
   {
     name: "Now Playing",
-    path: "/movies/now-playing",
+    path: `/movies/${moviesPaths.nowPlaying}`,
     icon: <Play size={16} />,
   },
   {
     name: "Popular",
-    path: "/movies/popular",
+    path: `/movies/${moviesPaths.popular}`,
     icon: <Clapperboard size={16} />,
   },
-  { name: "Top Rated", path: "/movies/top-rated", icon: <Star size={16} /> },
+  {
+    name: "Top Rated",
+    path: `/movies/${moviesPaths.topRated}`,
+    icon: <Star size={16} />,
+  },
   {
     name: "Upcoming",
-    path: "/movies/upcoming",
+    path: `/movies/${moviesPaths.upcoming}`,
     icon: <CalendarDays size={16} />,
   },
 ];
 const tvShowsList = [
   {
     name: "Airing Today",
-    path: "/tv-shows/airing-today",
+    path: `/tv-shows/${tvShowsPaths.airingToday}`,
     icon: <CirclePlay size={16} />,
   },
-  { name: "On The Air", path: "/tv-shows/on-the-air", icon: <Tv size={16} /> },
+  {
+    name: "On The Air",
+    path: `/tv-shows/${tvShowsPaths.onTheAir}`,
+    icon: <Tv size={16} />,
+  },
   {
     name: "Popular",
-    path: "/tv-shows/popular",
+    path: `/tv-shows/${tvShowsPaths.popular}`,
     icon: <Clapperboard size={16} />,
   },
-  { name: "Top Rated", path: "/tv-shows/top-rated", icon: <Star size={16} /> },
+  {
+    name: "Top Rated",
+    path: `/tv-shows/${tvShowsPaths.topRated}`,
+    icon: <Star size={16} />,
+  },
 ];
 
 export default function Navbar() {

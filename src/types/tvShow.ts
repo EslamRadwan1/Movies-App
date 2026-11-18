@@ -1,5 +1,11 @@
 import type { Response } from "./response";
 
+export type TypesOfTvShows =
+  | "airing_today"
+  | "on_the_air"
+  | "popular"
+  | "top_rated";
+
 export type TvShow = {
   adult: boolean;
   backdrop_path: string | null;

@@ -19,7 +19,7 @@ export default function TvShows() {
         icon={<Tv strokeWidth={2.5} />}
         title="Tv Shows"
         withViewBtn
-        onViewBtnClick={() => navigate("/tv-shows/airing-today")}
+        onViewBtnClick={() => navigate("/tv-shows/airing_today")}
       />
 
       {isLoading ? (

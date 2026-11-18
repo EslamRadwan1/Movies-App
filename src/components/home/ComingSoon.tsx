@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { useGetMoviesQuery } from "../../services/tmdbAPI";
 import Slider from "../ui/Slider";
 import MovieCard from "../ui/MovieCard";
+import type { TypesOfMovies } from "../../types/movie";
 
 export default function ComingSoon() {
   const { data, isLoading } = useGetMoviesQuery({
@@ -11,7 +12,8 @@ export default function ComingSoon() {
     page: 1,
   });
   const navigate = useNavigate();
-  
+  const pagePath: TypesOfMovies = "upcoming";
+
   return (
     <section id="coming-soon" className="section-settings">
       {/* Section Heading */}
@@ -19,7 +21,7 @@ export default function ComingSoon() {
         icon={<CalendarDays strokeWidth={2.5} />}
         title="Coming Soon"
         withViewBtn
-        onViewBtnClick={() => navigate("/movies/upcoming")}
+        onViewBtnClick={() => navigate(`/movies/${pagePath}`)}
       />
 
       {isLoading ? (
