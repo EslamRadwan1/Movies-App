@@ -7,7 +7,7 @@ export type Person = {
   id: number;
   name: string;
   original_name: string;
-  media_type: string;
+  media_type: "person";
   popularity: number;
   gender: number;
   known_for_department: string | null;

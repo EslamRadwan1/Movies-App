@@ -162,24 +162,31 @@
   --color-outline-variant: var(--outline-variant);
   --color-error: var(--error);
 }
-::selection {
-  background-color: var(--primary);
-  color: white;
+@layer base {
+  ::selection {
+    background-color: var(--primary);
+    color: white;
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background-color: var(--primary);
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    transition:
+      background-color 200ms ease,
+      color 200ms ease;
+    font-family: var(--font-Sora);
+  }
 }
-::-webkit-scrollbar {
-  width: 15px;
-}
-::-webkit-scrollbar-thumb {
-  background-color: var(--primary);
-}
-html {
-  scroll-behavior: smooth;
-}
-body {
-  background-color: var(--background);
-  color: var(--foreground);
-  transition:
-    background-color 200ms ease,
-    color 200ms ease;
-  font-family: var(--font-Sora);
+@layer components {
+  .section-settings {
+    @apply container mx-auto px-5 py-20;
+  }
 }

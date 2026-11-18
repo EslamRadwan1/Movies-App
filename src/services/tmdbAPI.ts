@@ -13,10 +13,11 @@ export const tmdbApi = createApi({
       return headers;
     },
   }),
-  tagTypes: ["test"],
+  tagTypes: ["trending"],
   endpoints: (builder) => ({
     getTrendingAll: builder.query<TrendingAllResponse, void>({
       query: () => "trending/all/week?language=en-US",
+      providesTags: ["trending"],
     }),
   }),
 });
