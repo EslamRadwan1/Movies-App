@@ -1,5 +1,5 @@
 import { Tv } from "lucide-react";
-import SectionHeading from "../ui/SectionHeading";
+import Heading from "../ui/Heading";
 import { useNavigate } from "react-router-dom";
 import { useGetTvShowsQuery } from "../../services/tmdbAPI";
 import Slider from "../ui/Slider";
@@ -15,7 +15,7 @@ export default function TvShows() {
   return (
     <section id="tv-shows" className="section-settings">
       {/* Section Heading */}
-      <SectionHeading
+      <Heading
         icon={<Tv strokeWidth={2.5} />}
         title="Tv Shows"
         withViewBtn

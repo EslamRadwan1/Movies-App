@@ -7,7 +7,7 @@ type PersonCardProps = {
 
 export default function PersonCard({ item }: PersonCardProps) {
   return (
-    <div className="group rounded-lg overflow-hidden cursor-pointer hover:drop-shadow-lg select-none">
+    <article className="group rounded-lg overflow-hidden cursor-pointer hover:drop-shadow-lg select-none">
       {/* Poster */}
       <div className="relative overflow-hidden">
         <img
@@ -18,15 +18,15 @@ export default function PersonCard({ item }: PersonCardProps) {
         />
 
         {/* Badge */}
-        <span className="absolute top-2.5 left-2.5 z-2 text-[10px] font-black uppercase bg-accent text-white px-2 py-0.5 rounded">
-          {item.known_for_department}
-        </span>
+        {/* <span className="absolute top-2.5 left-2.5 z-2 text-[10px] font-black uppercase bg-accent text-white px-2 py-0.5 rounded"> */}
+          {/* {item.known_for_department} */}
+        {/* </span> */}
         {/* +18 */}
-        {item.adult && (
+        {/* {item.adult && (
           <span className="absolute top-2.5 right-2.5 z-2 text-[10px] font-black bg-red-600 px-2 py-0.5 rounded">
             +18
           </span>
-        )}
+        )} */}
 
         {/* Show Icon */}
         <div className="invisible opacity-0 absolute top-1/2 left-1/2 -translate-1/2 z-2 bg-accent text-white size-12 grid place-items-center rounded-full transition-all duration-300 group-hover:opacity-100 group-hover:visible">
@@ -68,6 +68,6 @@ export default function PersonCard({ item }: PersonCardProps) {
           </div>
         </div>
       </div>
-    </div>
+    </article>
   );
 }

@@ -1,5 +1,5 @@
 import { UsersRound } from "lucide-react";
-import SectionHeading from "../ui/SectionHeading";
+import Heading from "../ui/Heading";
 import { useNavigate } from "react-router-dom";
 import { useGetPopularPersonsQuery } from "../../services/tmdbAPI";
 import Slider from "../ui/Slider";
@@ -12,7 +12,7 @@ export default function PopularPersons() {
   return (
     <section id="persons" className="section-settings">
       {/* Section Heading */}
-      <SectionHeading
+      <Heading
         icon={<UsersRound strokeWidth={2.5} />}
         title="Popular People"
         withViewBtn

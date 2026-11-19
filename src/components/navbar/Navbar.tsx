@@ -12,12 +12,13 @@ import ThemeToggle from "../ThemeToggle";
 import useOpen from "../../hooks/useOpen";
 import ProfilePopup from "../profile/ProfilePopup";
 import ProfileAvatar from "../profile/ProfileAvatar";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import SearchBtn from "./SearchBtn";
 import MobileNav from "./MobileNav";
 import Logo from "../Logo";
 import type { TypesOfMovies } from "../../types/movie";
 import type { TypesOfTvShows } from "../../types/tvShow";
+import { useLocation } from "react-router-dom";
 
 type MoviesPathsType = {
   nowPlaying: TypesOfMovies;
@@ -91,10 +92,15 @@ const tvShowsList = [
 ];
 
 export default function Navbar() {
+  const { pathname } = useLocation();
   const { isOpen, handleClick, handleOpen, handleClose } = useOpen();
   const [isSideMenuOpen, setIsSideMenuOpen] = useState(false);
-  const handleSideMenuOpen = () => setIsSideMenuOpen((prev) => !prev);
+  const handleSideMenuOpen = () => setIsSideMenuOpen(true);
   const handleSideMenuClose = () => setIsSideMenuOpen(false);
+
+  useEffect(() => {
+    handleSideMenuClose();
+  }, [pathname]);
 
   return (
     <div className="container mx-auto px-5 h-full flex items-center justify-between">
@@ -102,7 +108,7 @@ export default function Navbar() {
         {/* Burger Icon [Mobile] */}
         <div
           onClick={handleSideMenuOpen}
-          className="space-y-1 p-3 text-muted-foreground cursor-pointer group"
+          className="space-y-1 p-3 pl-0 text-muted-foreground cursor-pointer group"
           aria-label="Side Menu Icon"
         >
           <TextAlignJustify size={30} strokeWidth={3} />

@@ -24,7 +24,7 @@ export default function MovieCard({ item, media_type }: MovieCardProps) {
   const year = getReleaseYear(rowDate);
   
   return (
-    <div className="group rounded-lg overflow-hidden cursor-pointer hover:drop-shadow-lg select-none">
+    <article className="group rounded-lg overflow-hidden cursor-pointer transition-all duration-300 hover:drop-shadow-md select-none">
       {/* Poster */}
       <div className="relative overflow-hidden">
         <img
@@ -51,7 +51,7 @@ export default function MovieCard({ item, media_type }: MovieCardProps) {
         </div>
 
         {/* overlay */}
-        <div className="invisible opacity-0 absolute top-0 inset-0 z-1 h-full bg-linear-to-t from-black/50 to-black/10  transition-all duration-300 group-hover:opacity-100 group-hover:visible"></div>
+        <div className="invisible opacity-0 absolute top-0 inset-0 z-1 h-full bg-linear-to-t from-black/60 to-black/10  transition-all duration-300 group-hover:opacity-100 group-hover:visible"></div>
       </div>
 
       {/* description */}
@@ -88,6 +88,6 @@ export default function MovieCard({ item, media_type }: MovieCardProps) {
           </div>
         </div>
       </div>
-    </div>
+    </article>
   );
 }

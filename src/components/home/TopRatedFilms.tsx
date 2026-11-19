@@ -1,5 +1,5 @@
 import { Trophy } from "lucide-react";
-import SectionHeading from "../ui/SectionHeading";
+import Heading from "../ui/Heading";
 import { useNavigate } from "react-router-dom";
 import { useGetMoviesQuery } from "../../services/tmdbAPI";
 import Slider from "../ui/Slider";
@@ -17,7 +17,7 @@ export default function TopRatedFilms() {
   return (
     <section id="top-rated-films" className="section-settings">
       {/* Section Heading */}
-      <SectionHeading
+      <Heading
         icon={<Trophy strokeWidth={2.5} />}
         title="Top Rated Films"
         withViewBtn

@@ -1,5 +1,5 @@
 import { Film } from "lucide-react";
-import SectionHeading from "../ui/SectionHeading";
+import Heading from "../ui/Heading";
 import { useNavigate } from "react-router-dom";
 import { useGetMoviesQuery } from "../../services/tmdbAPI";
 import Slider from "../ui/Slider";
@@ -17,7 +17,7 @@ export default function Movies() {
   return (
     <section id="movies" className="section-settings">
       {/* Section Heading */}
-      <SectionHeading
+      <Heading
         icon={<Film strokeWidth={2.5} />}
         title="Movies"
         withViewBtn

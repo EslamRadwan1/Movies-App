@@ -1,7 +1,7 @@
 import { TrendingUp } from "lucide-react";
 import { useGetTrendingAllQuery } from "../../services/tmdbAPI";
 import Slider from "../ui/Slider";
-import SectionHeading from "../ui/SectionHeading";
+import Heading from "../ui/Heading";
 import { useNavigate } from "react-router-dom";
 import MovieCard from "../ui/MovieCard";
 
@@ -12,7 +12,7 @@ export default function TrendingNow() {
   return (
     <section id="trending" className="section-settings">
       {/* Section Heading */}
-      <SectionHeading
+      <Heading
         icon={<TrendingUp strokeWidth={2.5} />}
         title="Trending Now"
         withViewBtn

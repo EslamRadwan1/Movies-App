@@ -1,5 +1,5 @@
 import { Star } from "lucide-react";
-import SectionHeading from "../ui/SectionHeading";
+import Heading from "../ui/Heading";
 import { useNavigate } from "react-router-dom";
 import { useGetTvShowsQuery } from "../../services/tmdbAPI";
 import Slider from "../ui/Slider";
@@ -15,7 +15,7 @@ export default function TopRatedTvShows() {
   return (
     <section id="top-rated-tv" className="section-settings">
       {/* Section Heading */}
-      <SectionHeading
+      <Heading
         icon={<Star strokeWidth={2.5} />}
         title="Top Rated Tv Shows"
         withViewBtn

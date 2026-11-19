@@ -1,5 +1,5 @@
 import { CalendarDays } from "lucide-react";
-import SectionHeading from "../ui/SectionHeading";
+import Heading from "../ui/Heading";
 import { useNavigate } from "react-router-dom";
 import { useGetMoviesQuery } from "../../services/tmdbAPI";
 import Slider from "../ui/Slider";
@@ -17,7 +17,7 @@ export default function ComingSoon() {
   return (
     <section id="coming-soon" className="section-settings">
       {/* Section Heading */}
-      <SectionHeading
+      <Heading
         icon={<CalendarDays strokeWidth={2.5} />}
         title="Coming Soon"
         withViewBtn

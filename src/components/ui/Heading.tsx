@@ -1,23 +1,23 @@
-type SectionHeadingProps = {
+type HeadingProps = {
   icon: React.ReactNode;
   title: string;
   withViewBtn?: boolean;
   onViewBtnClick?: () => void;
 };
 
-export default function SectionHeading({
+export default function Heading({
   icon,
   title,
   withViewBtn,
   onViewBtnClick,
-}: SectionHeadingProps) {
+}: HeadingProps) {
   return (
     <div className="flex items-center justify-between mb-5">
       <div className="flex items-center gap-3 shrink-0">
         {/* icon */}
         {icon}
         {/* title */}
-        <h2 className="text-xl font-bold mt-1">{title}</h2>
+        <h2 className="text-xl font-bold mt-1 capitalize">{title}</h2>
       </div>
       {/* Btn */}
       {withViewBtn && (

@@ -1,9 +1,9 @@
 import { useEffect, useLayoutEffect, useState } from "react";
-import { Outlet, useParams } from "react-router-dom";
+import { Outlet, useLocation } from "react-router-dom";
 import Navbar from "../components/navbar/Navbar";
 
 export default function PageLayout() {
-  const { pathname } = useParams();
+  const { pathname } = useLocation();
   const [isInTop, setIsInTop] = useState(true);
 
   useLayoutEffect(() => {
@@ -14,7 +14,7 @@ export default function PageLayout() {
   }, [pathname]);
 
   useEffect(() => {
-    if (pathname !== undefined) {
+    if (pathname !== "/") {
       setIsInTop(false);
       return;
     }
@@ -33,7 +33,7 @@ export default function PageLayout() {
   return (
     <>
       <header
-        className={`fixed top-0 z-50 w-full h-20 text-foreground border-b transition-all duration-300 ${isInTop ? "border-transparent" : "bg-surface/50 border-border backdrop-blur-md drop-shadow-lg"}`}
+        className={`fixed top-0 z-50 w-full h-20 text-foreground border-b transition-all duration-300 ${isInTop ? "border-transparent" : "bg-surface/60 border-border backdrop-blur-md drop-shadow-lg"}`}
       >
         <Navbar />
       </header>
