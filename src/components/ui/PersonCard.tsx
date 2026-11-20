@@ -13,7 +13,7 @@ export default function PersonCard({ item }: PersonCardProps) {
   return (
     <article className="group rounded-lg overflow-hidden cursor-pointer hover:drop-shadow-lg select-none">
       {/* Poster */}
-      <div className="relative h-[304.18px] overflow-hidden bg-surface-highest">
+      <div className="relative aspect-2/3 overflow-hidden bg-surface-highest">
         <img
           src={poster}
           alt={`Poster of ${item.name}`}

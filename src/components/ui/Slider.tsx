@@ -15,7 +15,7 @@ export default function Slider({ children }: SliderProps) {
   return (
     <Swiper
       slidesPerView={2.5}
-      spaceBetween={20}
+      spaceBetween={15}
       breakpoints={{
         640: {
           slidesPerView: 4.5,

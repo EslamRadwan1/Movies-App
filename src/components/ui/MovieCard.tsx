@@ -30,7 +30,7 @@ export default function MovieCard({ item, media_type }: MovieCardProps) {
   return (
     <article className="group rounded-lg overflow-hidden cursor-pointer transition-all duration-300 hover:drop-shadow-md select-none">
       {/* Poster */}
-      <div className="relative h-[304.18px] overflow-hidden bg-surface-highest">
+      <div className="relative aspect-2/3 overflow-hidden bg-surface-highest">
         <img
           src={poster}
           alt={`Poster of ${title}`}
