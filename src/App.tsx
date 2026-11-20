@@ -3,6 +3,7 @@ import "./App.css";
 import PageLayout from "./layouts/PageLayout";
 import Home from "./pages/Home";
 import Movies from "./pages/Movies";
+import TvShows from "./pages/TvShows";
 
 function App() {
   return (
@@ -12,6 +13,10 @@ function App() {
         <Route path="movies/">
           <Route index element={<Movies />} />
           <Route path=":category" element={<Movies />} />
+        </Route>
+        <Route path="tv-shows/">
+          <Route index element={<TvShows />} />
+          <Route path=":category" element={<TvShows />} />
         </Route>
       </Route>
     </Routes>

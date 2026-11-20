@@ -42,11 +42,13 @@ export default function Pagination({
       if (page > totalPages) {
         goToPage(totalPages);
         setInputVal("");
+        inputRef.current?.blur();
         return;
       }
 
       goToPage(page);
       setInputVal("");
+      inputRef.current?.blur();
     }
   };
 
