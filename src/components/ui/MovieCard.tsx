@@ -87,7 +87,7 @@ export default function MovieCard({ item, media_type }: MovieCardProps) {
             {/* rate */}
             <div className="flex items-center gap-1 text-yellow-600 dark:text-yellow-400">
               <Star size={12} fill="currentColor" />
-              {item.vote_average.toFixed(1) || "N/A"}
+              {item.vote_average?.toFixed(1) || "N/A"}
             </div>
           </div>
         </div>

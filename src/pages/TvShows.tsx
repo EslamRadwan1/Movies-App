@@ -34,7 +34,7 @@ export default function TvShows() {
   };
   const headingIcon = headingIcons[path];
   const headingTitle = path.split("_").join(" ");
-
+console.log(data?.total_pages)
   useLayoutEffect(() => {
     window.scrollTo({
       top: 0,

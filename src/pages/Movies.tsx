@@ -34,7 +34,6 @@ export default function Movies() {
     upcoming: <CalendarDays strokeWidth={2.5} />,
   };
   const headingIcon = headingIcons[path];
-
   const headingTitle = path.split("_").join(" ");
 
   useLayoutEffect(() => {

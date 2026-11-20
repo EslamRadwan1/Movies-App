@@ -4,6 +4,7 @@ import PageLayout from "./layouts/PageLayout";
 import Home from "./pages/Home";
 import Movies from "./pages/Movies";
 import TvShows from "./pages/TvShows";
+import Trending from "./pages/Trending";
 
 function App() {
   return (
@@ -18,6 +19,7 @@ function App() {
           <Route index element={<TvShows />} />
           <Route path=":category" element={<TvShows />} />
         </Route>
+        <Route path="trending" element={<Trending />} />
       </Route>
     </Routes>
   );
