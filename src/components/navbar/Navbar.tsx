@@ -3,19 +3,23 @@ import {
   CalendarDays,
   CirclePlay,
   Clapperboard,
+  Flame,
+  Heart,
+  House,
   Play,
   Star,
   TextAlignJustify,
   Tv,
+  UsersRound,
 } from "lucide-react";
-import ThemeToggle from "../ThemeToggle";
+import ThemeToggle from "../ui/ThemeToggle";
 import useOpen from "../../hooks/useOpen";
 import ProfilePopup from "../profile/ProfilePopup";
 import ProfileAvatar from "../profile/ProfileAvatar";
 import { useEffect, useState } from "react";
 import SearchBtn from "./SearchBtn";
-import MobileNav from "./MobileNav";
-import Logo from "../Logo";
+import SideNav from "./SideNav";
+import Logo from "../ui/Logo";
 import type { TypesOfMovies } from "../../types/movie";
 import type { TypesOfTvShows } from "../../types/tvShow";
 import { useLocation } from "react-router-dom";
@@ -46,6 +50,14 @@ const tvShowsPaths: TvPathsType = {
   topRated: "top_rated",
 };
 
+const discoverList = [
+  { name: "Home", path: "/", icon: <House size={16} /> },
+  {
+    name: "Trending",
+    path: "/trending",
+    icon: <Flame size={16} />,
+  },
+];
 const moviesList = [
   {
     name: "Now Playing",
@@ -90,6 +102,25 @@ const tvShowsList = [
     icon: <Star size={16} />,
   },
 ];
+const othersList = [
+  {
+    name: "People",
+    path: "/person/popular",
+    icon: <UsersRound size={16} />,
+  },
+  {
+    name: "Favorites",
+    path: "/wishlist",
+    icon: <Heart size={16} />,
+  },
+];
+
+const navList = [
+  { category: "Discover", listItems: discoverList },
+  { category: "Movies", listItems: moviesList },
+  { category: "TV Shows", listItems: tvShowsList },
+  { category: "Others", listItems: othersList },
+];
 
 export default function Navbar() {
   const { pathname } = useLocation();
@@ -118,10 +149,9 @@ export default function Navbar() {
         <Logo />
       </div>
 
-      {/* Mobile Navigation */}
-      <MobileNav
-        moviesList={moviesList}
-        tvShowsList={tvShowsList}
+      {/* Side Navigation */}
+      <SideNav
+        navList={navList}
         isMenuOpen={isSideMenuOpen}
         closeMenu={handleSideMenuClose}
       />

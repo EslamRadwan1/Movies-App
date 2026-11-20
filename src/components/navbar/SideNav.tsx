@@ -1,23 +1,21 @@
-import { ChevronLeft, Flame, Heart, House, UsersRound } from "lucide-react";
-import type { NavLinkType } from "../../types/navbar";
-import Backdrop from "../Backdrop";
-import Logo from "../Logo";
+import { ChevronLeft } from "lucide-react";
+import Backdrop from "../ui/Backdrop";
+import Logo from "../ui/Logo";
 import SideNavList from "./SideNavList";
 import ProfilePopup from "../profile/ProfilePopup";
+import type { NavLinkType } from "../../types/navbar";
 
-type MobileNavProps = {
+type SideNavProps = {
   isMenuOpen: boolean;
   closeMenu: () => void;
-  moviesList: NavLinkType[];
-  tvShowsList: NavLinkType[];
+  navList: { category: string; listItems: NavLinkType[] }[];
 };
 
-export default function MobileNav({
+export default function SideNav({
   isMenuOpen,
   closeMenu,
-  moviesList,
-  tvShowsList,
-}: MobileNavProps) {
+  navList,
+}: SideNavProps) {
   return (
     <aside>
       <div
@@ -40,34 +38,13 @@ export default function MobileNav({
 
           {/* Navigations */}
           <nav className="h-[calc(100dvh-220px)] overflow-y-auto scrollbar-none">
-            <SideNavList
-              category="Discover"
-              listItems={[
-                { name: "Home", path: "/", icon: <House size={16} /> },
-                {
-                  name: "Trending",
-                  path: "/trending",
-                  icon: <Flame size={16} />,
-                },
-              ]}
-            />
-            <SideNavList category="Movies" listItems={moviesList} />
-            <SideNavList category="TV Shows" listItems={tvShowsList} />
-            <SideNavList
-              category="Others"
-              listItems={[
-                {
-                  name: "People",
-                  path: "/person/popular",
-                  icon: <UsersRound size={16} />,
-                },
-                {
-                  name: "Favorites",
-                  path: "/wishlist",
-                  icon: <Heart size={16} />,
-                },
-              ]}
-            />
+            {navList.map((list) => (
+              <SideNavList
+                key={list.category}
+                category={list.category}
+                listItems={list.listItems}
+              />
+            ))}
           </nav>
         </div>
 

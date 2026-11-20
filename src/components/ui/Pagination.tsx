@@ -70,7 +70,7 @@ export default function Pagination({
           onClick={prevPage}
           disabled={currentPage === 1}
         >
-          <ChevronLeft size={20} />
+          <ChevronLeft />
         </button>
       </div>
 

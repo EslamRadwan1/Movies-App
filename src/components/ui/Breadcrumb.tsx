@@ -3,8 +3,8 @@ import { useLocation } from "react-router-dom";
 
 export default function Breadcrumb() {
   const { pathname } = useLocation();
-  const paths = pathname.split("/").slice(1, -1);
-  const currentPath = pathname.split("/").slice(-1).join("");
+  const paths = pathname.split("/").slice(1, -1); // All Paths Exept last one
+  const currentPath = pathname.split("/").slice(-1).join(""); // last path
 
   return (
     <div className="flex items-center gap-2 text-xs text-muted-foreground/70 capitalize select-none">

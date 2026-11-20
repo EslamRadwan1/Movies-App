@@ -1,5 +1,5 @@
 import { useContext, useLayoutEffect, useState } from "react";
-import { ThemeContext } from "../context/ThemeContext";
+import { ThemeContext } from "../../context/ThemeContext";
 import { Moon, Sun } from "lucide-react";
 
 export default function ThemeToggle() {

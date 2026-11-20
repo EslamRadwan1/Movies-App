@@ -1,5 +1,5 @@
 import ProfileAvatar from "./ProfileAvatar";
-import ThemeToggle from "../ThemeToggle";
+import ThemeToggle from "../ui/ThemeToggle";
 import { useState } from "react";
 import { Info } from "lucide-react";
 
