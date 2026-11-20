@@ -51,7 +51,7 @@ export default function Movies() {
   if (isError) return <p className="mt-20">Not Found</p>;
 
   return (
-    <section className="section-settings mt-10 space-y-6">
+    <section className="page-settings">
       {/* Breadcrumb */}
       <Breadcrumb />
 

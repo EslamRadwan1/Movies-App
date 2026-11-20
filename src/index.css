@@ -189,4 +189,7 @@
   .section-settings {
     @apply container mx-auto px-5 pt-15;
   }
+  .page-settings {
+    @apply container mx-auto px-5 pt-15 mt-10 space-y-6;
+  }
 }

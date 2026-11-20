@@ -1,6 +1,7 @@
 import { Eye, Heart, Play, Star } from "lucide-react";
 import type { Movie } from "../../types/movie";
 import type { TvShow } from "../../types/tvShow";
+import noImg from "../../assets/no-img.webp";
 
 type MovieCardProps = {
   item: Movie | TvShow;
@@ -22,16 +23,19 @@ export default function MovieCard({ item, media_type }: MovieCardProps) {
       ? (item as Movie).release_date
       : (item as TvShow).first_air_date;
   const year = getReleaseYear(rowDate);
-  
+  const poster = item.poster_path
+    ? `https://image.tmdb.org/t/p/w342${item.poster_path}`
+    : noImg;
+
   return (
     <article className="group rounded-lg overflow-hidden cursor-pointer transition-all duration-300 hover:drop-shadow-md select-none">
       {/* Poster */}
-      <div className="relative overflow-hidden">
+      <div className="relative h-[304.18px] overflow-hidden bg-surface-highest">
         <img
-          src={`https://image.tmdb.org/t/p/w342${item.poster_path}`}
+          src={poster}
           alt={`Poster of ${title}`}
           loading="lazy"
-          className=" group-hover:scale-110 transition-transform duration-300"
+          className="size-full object-cover group-hover:scale-110 transition-transform duration-300"
         />
 
         {/* Badge */}
