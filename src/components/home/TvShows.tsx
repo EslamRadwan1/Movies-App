@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { useGetTvShowsQuery } from "../../services/tmdbAPI";
 import Slider from "../ui/Slider";
 import MovieCard from "../ui/MovieCard";
+import SkeletonSlider from "../loaders/SkeletonSlider";
 
 export default function TvShows() {
   const { data, isLoading } = useGetTvShowsQuery({
@@ -23,7 +24,7 @@ export default function TvShows() {
       />
 
       {isLoading ? (
-        <p>LOADING...</p>
+        <SkeletonSlider />
       ) : (
         <Slider>
           {data?.results.map((item) => (

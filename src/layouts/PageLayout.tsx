@@ -31,6 +31,7 @@ export default function PageLayout() {
 
     return () => window.removeEventListener("scroll", handleScroll);
   }, [pathname]);
+  
   return (
     <>
       <NavigationLoader />

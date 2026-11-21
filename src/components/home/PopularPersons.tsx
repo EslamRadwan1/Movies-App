@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { useGetPopularPersonsQuery } from "../../services/tmdbAPI";
 import Slider from "../ui/Slider";
 import PersonCard from "../ui/PersonCard";
+import SkeletonSlider from "../loaders/SkeletonSlider";
 
 export default function PopularPersons() {
   const { data, isLoading } = useGetPopularPersonsQuery({ page: 1 });
@@ -20,7 +21,7 @@ export default function PopularPersons() {
       />
 
       {isLoading ? (
-        <p>LOADING...</p>
+        <SkeletonSlider />
       ) : (
         <Slider>
           {data?.results.map((item) => (

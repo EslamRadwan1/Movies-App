@@ -9,6 +9,7 @@ import Breadcrumb from "../components/ui/Breadcrumb";
 import Pagination from "../components/ui/Pagination";
 import { useEffect, useLayoutEffect } from "react";
 import usePagination from "../hooks/usePagination";
+import SkeletonPage from "../components/loaders/SkeletonPage";
 
 export default function Movies() {
   const {
@@ -49,6 +50,8 @@ export default function Movies() {
 
   if (isError) return <p className="mt-20">Not Found</p>;
 
+  if (isLoading) return <SkeletonPage />;
+
   return (
     <section className="page-settings">
       {/* Breadcrumb */}
@@ -58,28 +61,22 @@ export default function Movies() {
       <Heading icon={headingIcon} title={headingTitle} />
 
       {/* Content */}
-      {isLoading ? (
-        <p>LOADING...</p>
-      ) : (
-        <>
-          <GridPageCards>
-            {data?.results.map((movie) => (
-              <MovieCard key={movie.id} item={movie} media_type="movie" />
-            ))}
-          </GridPageCards>
+      <GridPageCards>
+        {data?.results.map((movie) => (
+          <MovieCard key={movie.id} item={movie} media_type="movie" />
+        ))}
+      </GridPageCards>
 
-          {/* Pagination */}
-          <Pagination
-            currentPage={currentPage}
-            totalPages={data?.total_pages ?? 0}
-            nextPage={handleNextPage}
-            prevPage={handlePrevPage}
-            forwardTenPage={handleForwardTenPage}
-            backwardTenPage={handleBackwardTenPage}
-            goToPage={handleGoToPage}
-          />
-        </>
-      )}
+      {/* Pagination */}
+      <Pagination
+        currentPage={currentPage}
+        totalPages={data?.total_pages ?? 0}
+        nextPage={handleNextPage}
+        prevPage={handlePrevPage}
+        forwardTenPage={handleForwardTenPage}
+        backwardTenPage={handleBackwardTenPage}
+        goToPage={handleGoToPage}
+      />
     </section>
   );
 }

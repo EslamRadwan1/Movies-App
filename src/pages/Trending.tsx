@@ -8,6 +8,7 @@ import MovieCard from "../components/ui/MovieCard";
 import { useEffect, useLayoutEffect } from "react";
 import { useLocation } from "react-router-dom";
 import Pagination from "../components/ui/Pagination";
+import SkeletonPage from "../components/loaders/SkeletonPage";
 
 export default function Trending() {
   const {
@@ -38,6 +39,8 @@ export default function Trending() {
 
   if (isError) return <p className="mt-20">Not Found</p>;
 
+  if (isLoading) return <SkeletonPage />;
+
   return (
     <section className="page-settings">
       {/* Breadcrumb */}
@@ -47,28 +50,22 @@ export default function Trending() {
       <Heading icon={headingIcon} title={headingTitle} />
 
       {/* Content */}
-      {isLoading ? (
-        <p>LOADING...</p>
-      ) : (
-        <>
-          <GridPageCards>
-            {data?.results.map((item) => (
-              <MovieCard key={item.id} item={item} />
-            ))}
-          </GridPageCards>
+      <GridPageCards>
+        {data?.results.map((item) => (
+          <MovieCard key={item.id} item={item} />
+        ))}
+      </GridPageCards>
 
-          {/* Pagination */}
-          <Pagination
-            currentPage={currentPage}
-            totalPages={data?.total_pages ?? 0}
-            nextPage={handleNextPage}
-            prevPage={handlePrevPage}
-            forwardTenPage={handleForwardTenPage}
-            backwardTenPage={handleBackwardTenPage}
-            goToPage={handleGoToPage}
-          />
-        </>
-      )}
+      {/* Pagination */}
+      <Pagination
+        currentPage={currentPage}
+        totalPages={data?.total_pages ?? 0}
+        nextPage={handleNextPage}
+        prevPage={handlePrevPage}
+        forwardTenPage={handleForwardTenPage}
+        backwardTenPage={handleBackwardTenPage}
+        goToPage={handleGoToPage}
+      />
     </section>
   );
 }

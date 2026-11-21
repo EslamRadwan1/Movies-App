@@ -4,6 +4,7 @@ import Slider from "../ui/Slider";
 import Heading from "../ui/Heading";
 import { useNavigate } from "react-router-dom";
 import MovieCard from "../ui/MovieCard";
+import SkeletonSlider from "../loaders/SkeletonSlider";
 
 export default function TrendingNow() {
   const { data, isLoading } = useGetTrendingAllQuery({ page: 1 });
@@ -20,7 +21,7 @@ export default function TrendingNow() {
       />
 
       {isLoading ? (
-        <p>LOADING...</p>
+        <SkeletonSlider />
       ) : (
         <Slider>
           {data?.results

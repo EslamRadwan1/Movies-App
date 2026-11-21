@@ -184,6 +184,26 @@
       color 200ms ease;
     font-family: var(--font-Sora);
   }
+  .skeleton {
+    background: linear-gradient(
+      -50deg,
+      transparent 35%,
+      var(--surface-container) 50%,
+      transparent 65%
+    );
+    background-size: 300% 300%;
+    animation: shimmer 1.3s infinite linear;
+    border-radius: 4px;
+  }
+
+  @keyframes shimmer {
+    0% {
+      background-position: 100% 100%;
+    }
+    100% {
+      background-position: 0% 0%;
+    }
+  }
 }
 @layer components {
   .section-settings {
@@ -191,5 +211,8 @@
   }
   .page-settings {
     @apply container mx-auto px-5 pt-15 mt-10 space-y-6;
+  }
+  .skeleton-page-settings {
+    @apply container mx-auto px-5 pt-15 mt-10 space-y-6 h-[calc(100dvh-40px)] overflow-hidden;
   }
 }

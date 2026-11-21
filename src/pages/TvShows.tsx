@@ -9,6 +9,7 @@ import { useEffect, useLayoutEffect } from "react";
 import GridPageCards from "../components/ui/GridPageCards";
 import MovieCard from "../components/ui/MovieCard";
 import Pagination from "../components/ui/Pagination";
+import SkeletonPage from "../components/loaders/SkeletonPage";
 
 export default function TvShows() {
   const {
@@ -34,7 +35,7 @@ export default function TvShows() {
   };
   const headingIcon = headingIcons[path];
   const headingTitle = path.split("_").join(" ");
-  
+
   useLayoutEffect(() => {
     window.scrollTo({
       top: 0,
@@ -47,7 +48,9 @@ export default function TvShows() {
   }, [path, handleGoToPage]);
 
   if (isError) return <p className="mt-20">Not Found</p>;
-  
+
+  if (isLoading) return <SkeletonPage />;
+
   return (
     <section className="page-settings">
       {/* Breadcrumb */}
@@ -57,28 +60,22 @@ export default function TvShows() {
       <Heading icon={headingIcon} title={headingTitle} />
 
       {/* Content */}
-      {isLoading ? (
-        <p>LOADING...</p>
-      ) : (
-        <>
-          <GridPageCards>
-            {data?.results.map((tvShow) => (
-              <MovieCard key={tvShow.id} item={tvShow} media_type="tv" />
-            ))}
-          </GridPageCards>
+      <GridPageCards>
+        {data?.results.map((tvShow) => (
+          <MovieCard key={tvShow.id} item={tvShow} media_type="tv" />
+        ))}
+      </GridPageCards>
 
-          {/* Pagination */}
-          <Pagination
-            currentPage={currentPage}
-            totalPages={data?.total_pages ?? 0}
-            nextPage={handleNextPage}
-            prevPage={handlePrevPage}
-            forwardTenPage={handleForwardTenPage}
-            backwardTenPage={handleBackwardTenPage}
-            goToPage={handleGoToPage}
-          />
-        </>
-      )}
+      {/* Pagination */}
+      <Pagination
+        currentPage={currentPage}
+        totalPages={data?.total_pages ?? 0}
+        nextPage={handleNextPage}
+        prevPage={handlePrevPage}
+        forwardTenPage={handleForwardTenPage}
+        backwardTenPage={handleBackwardTenPage}
+        goToPage={handleGoToPage}
+      />
     </section>
   );
 }

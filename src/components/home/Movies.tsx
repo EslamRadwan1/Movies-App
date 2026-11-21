@@ -5,6 +5,7 @@ import { useGetMoviesQuery } from "../../services/tmdbAPI";
 import Slider from "../ui/Slider";
 import MovieCard from "../ui/MovieCard";
 import type { TypesOfMovies } from "../../types/movie";
+import SkeletonSlider from "../loaders/SkeletonSlider";
 
 export default function Movies() {
   const { data, isLoading } = useGetMoviesQuery({
@@ -25,7 +26,7 @@ export default function Movies() {
       />
 
       {isLoading ? (
-        <p>LOADING...</p>
+        <SkeletonSlider />
       ) : (
         <Slider>
           {data?.results.map((item) => (
