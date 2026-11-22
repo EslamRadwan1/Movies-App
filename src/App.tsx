@@ -6,6 +6,7 @@ import Movies from "./pages/Movies";
 import TvShows from "./pages/TvShows";
 import Trending from "./pages/Trending";
 import People from "./pages/People";
+import NotFound from "./pages/NotFound";
 
 function App() {
   return (
@@ -22,8 +23,9 @@ function App() {
         </Route>
         <Route path="trending" element={<Trending />} />
         <Route path="person/popular" element={<People />} />
+        
+        <Route path="*" element={<NotFound />} />
       </Route>
-      
     </Routes>
   );
 }

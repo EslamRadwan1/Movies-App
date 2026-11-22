@@ -5,10 +5,22 @@ import Heading from "../ui/Heading";
 import { useNavigate } from "react-router-dom";
 import MovieCard from "../ui/MovieCard";
 import SkeletonSlider from "../loaders/SkeletonSlider";
+import { useEffect, useState } from "react";
+import SliderNotFound from "../ui/SliderNotFound";
 
 export default function TrendingNow() {
-  const { data, isLoading } = useGetTrendingAllQuery({ page: 1 });
+  const [page, setPage] = useState(1);
+  const { data, isLoading, isError } = useGetTrendingAllQuery({ page: page });
   const navigate = useNavigate();
+
+  const [isReFetch, setIsReFetch] = useState(false);
+  const handleReFetch = () => setIsReFetch(true);
+
+  useEffect(() => {
+    if (!isReFetch) return;
+    if (isReFetch) setPage(1);
+    setIsReFetch(false);
+  }, [isReFetch]);
 
   return (
     <section id="trending" className="section-settings">
@@ -22,6 +34,8 @@ export default function TrendingNow() {
 
       {isLoading ? (
         <SkeletonSlider />
+      ) : isError ? (
+        <SliderNotFound reload={handleReFetch} />
       ) : (
         <Slider>
           {data?.results

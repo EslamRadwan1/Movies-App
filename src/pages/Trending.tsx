@@ -9,6 +9,7 @@ import { useEffect, useLayoutEffect } from "react";
 import { useLocation } from "react-router-dom";
 import Pagination from "../components/ui/Pagination";
 import SkeletonPage from "../components/loaders/SkeletonPage";
+import NotFound from "./NotFound";
 
 export default function Trending() {
   const {
@@ -37,7 +38,7 @@ export default function Trending() {
     handleGoToPage(1);
   }, [pathname, handleGoToPage]);
 
-  if (isError) return <p className="mt-20">Not Found</p>;
+  if (isError) return <NotFound />;
 
   if (isLoading) return <SkeletonPage />;
 

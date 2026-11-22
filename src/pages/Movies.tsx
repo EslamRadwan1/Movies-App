@@ -10,6 +10,7 @@ import Pagination from "../components/ui/Pagination";
 import { useEffect, useLayoutEffect } from "react";
 import usePagination from "../hooks/usePagination";
 import SkeletonPage from "../components/loaders/SkeletonPage";
+import NotFound from "./NotFound";
 
 export default function Movies() {
   const {
@@ -48,7 +49,7 @@ export default function Movies() {
     handleGoToPage(1);
   }, [path, handleGoToPage]);
 
-  if (isError) return <p className="mt-20">Not Found</p>;
+  if (isError) return <NotFound />;
 
   if (isLoading) return <SkeletonPage />;
 

@@ -5,13 +5,25 @@ import { useGetTvShowsQuery } from "../../services/tmdbAPI";
 import Slider from "../ui/Slider";
 import MovieCard from "../ui/MovieCard";
 import SkeletonSlider from "../loaders/SkeletonSlider";
+import SliderNotFound from "../ui/SliderNotFound";
+import { useEffect, useState } from "react";
 
 export default function TopRatedTvShows() {
-  const { data, isLoading } = useGetTvShowsQuery({
+  const [page, setPage] = useState(1);
+  const { data, isLoading, isError } = useGetTvShowsQuery({
     category: "top_rated",
-    page: 1,
+    page: page,
   });
   const navigate = useNavigate();
+
+  const [isReFetch, setIsReFetch] = useState(false);
+  const handleReFetch = () => setIsReFetch(true);
+
+  useEffect(() => {
+    if (!isReFetch) return;
+    if (isReFetch) setPage(1);
+    setIsReFetch(false);
+  }, [isReFetch]);
 
   return (
     <section id="top-rated-tv" className="section-settings">
@@ -25,6 +37,8 @@ export default function TopRatedTvShows() {
 
       {isLoading ? (
         <SkeletonSlider />
+      ) : isError ? (
+        <SliderNotFound reload={handleReFetch} />
       ) : (
         <Slider>
           {data?.results.map((item) => (

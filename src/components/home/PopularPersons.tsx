@@ -5,10 +5,24 @@ import { useGetPopularPersonsQuery } from "../../services/tmdbAPI";
 import Slider from "../ui/Slider";
 import PersonCard from "../ui/PersonCard";
 import SkeletonSlider from "../loaders/SkeletonSlider";
+import SliderNotFound from "../ui/SliderNotFound";
+import { useEffect, useState } from "react";
 
 export default function PopularPersons() {
-  const { data, isLoading } = useGetPopularPersonsQuery({ page: 1 });
+  const [page, setPage] = useState(1);
+  const { data, isLoading, isError } = useGetPopularPersonsQuery({
+    page: page,
+  });
   const navigate = useNavigate();
+
+  const [isReFetch, setIsReFetch] = useState(false);
+  const handleReFetch = () => setIsReFetch(true);
+
+  useEffect(() => {
+    if (!isReFetch) return;
+    if (isReFetch) setPage(1);
+    setIsReFetch(false);
+  }, [isReFetch]);
 
   return (
     <section id="persons" className="section-settings">
@@ -22,6 +36,8 @@ export default function PopularPersons() {
 
       {isLoading ? (
         <SkeletonSlider />
+      ) : isError ? (
+        <SliderNotFound reload={handleReFetch} />
       ) : (
         <Slider>
           {data?.results.map((item) => (

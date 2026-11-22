@@ -6,14 +6,26 @@ import Slider from "../ui/Slider";
 import MovieCard from "../ui/MovieCard";
 import type { TypesOfMovies } from "../../types/movie";
 import SkeletonSlider from "../loaders/SkeletonSlider";
+import SliderNotFound from "../ui/SliderNotFound";
+import { useEffect, useState } from "react";
 
 export default function TopRatedFilms() {
-  const { data, isLoading } = useGetMoviesQuery({
+  const [page, setPage] = useState(1);
+  const { data, isLoading, isError } = useGetMoviesQuery({
     category: "top_rated",
-    page: 1,
+    page: page,
   });
   const navigate = useNavigate();
   const pagePath: TypesOfMovies = "top_rated";
+
+  const [isReFetch, setIsReFetch] = useState(false);
+  const handleReFetch = () => setIsReFetch(true);
+
+  useEffect(() => {
+    if (!isReFetch) return;
+    if (isReFetch) setPage(1);
+    setIsReFetch(false);
+  }, [isReFetch]);
 
   return (
     <section id="top-rated-films" className="section-settings">
@@ -27,6 +39,8 @@ export default function TopRatedFilms() {
 
       {isLoading ? (
         <SkeletonSlider />
+      ) : isError ? (
+        <SliderNotFound reload={handleReFetch} />
       ) : (
         <Slider>
           {data?.results.map((item) => (
