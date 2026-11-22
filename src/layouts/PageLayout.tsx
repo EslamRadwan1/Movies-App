@@ -18,8 +18,6 @@ export default function PageLayout() {
   useEffect(() => {
     if (pathname !== "/") {
       hideAppLoader();
-      setIsInTop(false);
-      return;
     }
     const handleScroll = () => {
       if (window.scrollY <= 10) {

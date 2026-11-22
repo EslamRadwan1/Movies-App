@@ -23,6 +23,7 @@ function App() {
         <Route path="trending" element={<Trending />} />
         <Route path="person/popular" element={<People />} />
       </Route>
+      
     </Routes>
   );
 }
