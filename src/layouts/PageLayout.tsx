@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useState } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import Navbar from "../components/navbar/Navbar";
 import NavigationLoader from "../components/loaders/NavigationLoader";
+import hideAppLoader from "../utils/hideAppLoader";
 
 export default function PageLayout() {
   const { pathname } = useLocation();
@@ -16,6 +17,7 @@ export default function PageLayout() {
 
   useEffect(() => {
     if (pathname !== "/") {
+      hideAppLoader();
       setIsInTop(false);
       return;
     }
@@ -31,7 +33,7 @@ export default function PageLayout() {
 
     return () => window.removeEventListener("scroll", handleScroll);
   }, [pathname]);
-  
+
   return (
     <>
       <NavigationLoader />

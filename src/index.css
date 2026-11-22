@@ -113,8 +113,7 @@
   /* Fonts */
   --font-Sora: "Sora", sans-serif;
 
-  /* Brand */
-  --color-primary: var(--primary);
+  /* Brand */ --color-primary: var(--primary);
   --color-primary-container: var(--primary-container);
   --color-primary-foreground: var(--primary-foreground);
   --color-on-primary-container: var(--on-primary-container);
@@ -204,6 +203,11 @@
       background-position: 0% 0%;
     }
   }
+  @keyframes loader-pulse {
+    50% {
+      opacity: 0.2;
+    }
+  }
 }
 @layer components {
   .section-settings {
@@ -214,5 +218,8 @@
   }
   .skeleton-page-settings {
     @apply container mx-auto px-5 pt-15 mt-10 space-y-6 h-[calc(100dvh-40px)] overflow-hidden;
+  }
+  .loader-pulse {
+    animation: loader-pulse 1.5s ease-in-out infinite;
   }
 }

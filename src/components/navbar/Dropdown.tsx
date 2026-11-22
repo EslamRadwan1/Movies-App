@@ -1,11 +1,17 @@
 import { ChevronDown, ChevronUp } from "lucide-react";
 import type { DropdownProps } from "../../types/dropdown";
-import { NavLink } from "react-router-dom";
+import { NavLink, useLocation } from "react-router-dom";
 import useOpen from "../../hooks/useOpen";
+import { useEffect } from "react";
 
 export default function Dropdown({ title, list }: DropdownProps) {
+  const { pathname } = useLocation();
   const { isOpen, handleClick, handleOpen, handleClose } = useOpen();
-  
+
+  useEffect(() => {
+    handleClose();
+  }, [pathname]);
+
   return (
     <div
       className="size-full flex items-center"

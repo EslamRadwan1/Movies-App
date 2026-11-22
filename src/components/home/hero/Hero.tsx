@@ -2,6 +2,8 @@ import { ChevronsDown } from "lucide-react";
 import { useGetTrendingAllQuery } from "../../../services/tmdbAPI";
 import GridMotion from "../../ui/GridMotion";
 import SearchBar from "./SearchBar";
+import hideAppLoader from "../../../utils/hideAppLoader";
+import AppLoader from "../../ui/AppLoader";
 
 export default function Hero() {
   const { data, isLoading, isError } = useGetTrendingAllQuery({ page: 1 });
@@ -22,7 +24,8 @@ export default function Hero() {
       "https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
     ];
 
-  if (isLoading) return <p>LOADING....</p>;
+  if (isLoading) return <AppLoader />;
+  else hideAppLoader();
 
   return (
     <section style={{ position: "relative", width: "100%", height: "100dvh" }}>
