@@ -2,12 +2,12 @@ import { Route, Routes } from "react-router-dom";
 import "./App.css";
 import PageLayout from "./layouts/PageLayout";
 import Home from "./pages/Home";
-import Movies from "./pages/Movies";
-import TvShows from "./pages/TvShows";
+import MoviesWrapper from "./pages/MoviesWrapper";
+import MovieDetailsWrapper from "./pages/MovieDetailsWrapper";
 import Trending from "./pages/Trending";
 import People from "./pages/People";
 import NotFound from "./pages/NotFound";
-import MovieDetailsWrapper from "./pages/MovieDetailsWrapper";
+import TvShowsWrapper from "./pages/TvShowsWrapper";
 
 function App() {
   return (
@@ -15,13 +15,13 @@ function App() {
       <Route element={<PageLayout />}>
         <Route path="/" element={<Home />} />
         <Route path="movies/">
-          <Route index element={<Movies />} />
-          <Route path=":category" element={<Movies />} />
+          <Route index element={<MoviesWrapper />} />
+          <Route path=":category" element={<MoviesWrapper />} />
           <Route path="details/:movie_id" element={<MovieDetailsWrapper />} />
         </Route>
         <Route path="tv-shows/">
-          <Route index element={<TvShows />} />
-          <Route path=":category" element={<TvShows />} />
+          <Route index element={<TvShowsWrapper />} />
+          <Route path=":category" element={<TvShowsWrapper />} />
         </Route>
         <Route path="trending" element={<Trending />} />
         <Route path="person/popular" element={<People />} />
