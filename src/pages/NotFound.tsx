@@ -59,7 +59,7 @@ export default function NotFound() {
       </p>
       <button
         onClick={() => navigate("/")}
-        className="px-5 py-2.5 text-muted-foreground/80 font-semibold border border-border-strong rounded cursor-pointer select-none"
+        className="font-fuzzy px-5 py-2.5 text-muted-foreground/80 font-semibold border border-border-strong rounded cursor-pointer select-none"
       >
         Take Me Home
       </button>

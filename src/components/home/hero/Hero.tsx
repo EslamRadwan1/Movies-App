@@ -3,7 +3,7 @@ import { useGetTrendingAllQuery } from "../../../services/tmdbAPI";
 import GridMotion from "../../ui/GridMotion";
 import SearchBar from "./SearchBar";
 import hideAppLoader from "../../../utils/hideAppLoader";
-import AppLoader from "../../ui/AppLoader";
+import AppLoader from "../../loaders/AppLoader";
 
 export default function Hero() {
   const { data, isLoading, isError } = useGetTrendingAllQuery({ page: 1 });

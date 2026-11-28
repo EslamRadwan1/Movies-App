@@ -2,6 +2,7 @@ import { Eye, Heart, Play, Star } from "lucide-react";
 import type { Movie } from "../../types/movie";
 import type { TvShow } from "../../types/tvShow";
 import noImg from "../../assets/no-img.webp";
+import { useNavigate } from "react-router-dom";
 
 type MovieCardProps = {
   item: Movie | TvShow;
@@ -14,6 +15,7 @@ const getReleaseYear = (dateString?: string): string => {
 };
 
 export default function MovieCard({ item, media_type }: MovieCardProps) {
+  const navigate = useNavigate();
   const title =
     (item.media_type || media_type) === "movie"
       ? (item as Movie).title
@@ -27,8 +29,14 @@ export default function MovieCard({ item, media_type }: MovieCardProps) {
     ? `https://image.tmdb.org/t/p/w342${item.poster_path}`
     : noImg;
 
+  const typeForNavigate =
+    (item.media_type || media_type) === "movie" ? "movies" : "tv-shows";
+
   return (
-    <article className="group rounded-lg overflow-hidden cursor-pointer transition-all duration-300 hover:drop-shadow-md select-none">
+    <article
+      onClick={() => navigate(`/${typeForNavigate}/details/${item.id}`)}
+      className="group rounded-lg overflow-hidden cursor-pointer transition-all duration-300 hover:drop-shadow-md select-none"
+    >
       {/* Poster */}
       <div className="relative aspect-2/3 overflow-hidden bg-surface-highest">
         <img

@@ -13,6 +13,7 @@ export type Person = {
   profile_path: string | null;
   known_for: (Movie | TvShow)[];
   media_type?: "person";
+  character?: string;
 };
 export type PersonResponse = Response & {
   results: Person[];
