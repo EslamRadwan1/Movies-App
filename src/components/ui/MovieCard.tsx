@@ -26,7 +26,7 @@ export default function MovieCard({ item, media_type }: MovieCardProps) {
       : (item as TvShow).first_air_date;
   const year = getReleaseYear(rowDate);
   const poster = item.poster_path
-    ? `https://image.tmdb.org/t/p/w342${item.poster_path}`
+    ? `https://image.tmdb.org/t/p/w500${item.poster_path}`
     : noImg;
 
   const typeForNavigate =

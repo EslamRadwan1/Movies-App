@@ -15,7 +15,7 @@ export default function CastTab({ cast }: CastTabProps) {
             <img
               src={
                 actor.profile_path
-                  ? `https://image.tmdb.org/t/p/w342${actor.profile_path}`
+                  ? `https://image.tmdb.org/t/p/h632${actor.profile_path}`
                   : noImg
               }
               alt={`${actor.name} Image`}

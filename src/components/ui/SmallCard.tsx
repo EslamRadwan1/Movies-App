@@ -18,7 +18,7 @@ export default function SmallCard({
   runtime,
 }: SmallCardProps) {
   const posterImg = posterPath
-    ? `https://image.tmdb.org/t/p/w342${posterPath}`
+    ? `https://image.tmdb.org/t/p/w300${posterPath}`
     : noImg;
   const runTime = getRunTime(runtime);
   return (

@@ -8,7 +8,7 @@ type PersonCardProps = {
 
 export default function PersonCard({ item }: PersonCardProps) {
   const poster = item.profile_path
-    ? `https://image.tmdb.org/t/p/w342${item.profile_path}`
+    ? `https://image.tmdb.org/t/p/h632${item.profile_path}`
     : noImg;
   return (
     <article className="group rounded-lg overflow-hidden cursor-pointer hover:drop-shadow-lg select-none">
