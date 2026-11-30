@@ -5,8 +5,10 @@ import {
   Play,
   Share2,
   Star,
+  Tv,
 } from "lucide-react";
 import noImg from "../../assets/no-img.webp";
+import { getRunTime } from "../../features/getRunTime";
 
 type HeroProps = {
   backdropPath: string | null;
@@ -14,19 +16,12 @@ type HeroProps = {
   posterPath: string | null;
   rate: number;
   releaseDate: string;
-  runtime: number;
+  runtime?: number;
+  seasons?: number;
   genres: { id: number; name: string }[];
   overview: string;
   handleWatchTrailerClick: () => void;
 };
-
-function getRunTime(runtime?: number): string {
-  if (!runtime) return " ";
-  const hours = (runtime / 60).toFixed();
-  const minutes = runtime % 60;
-
-  return `${hours}h ${minutes}m`;
-}
 
 export default function Hero({
   backdropPath,
@@ -35,6 +30,7 @@ export default function Hero({
   rate,
   releaseDate,
   runtime,
+  seasons,
   genres,
   overview,
   handleWatchTrailerClick,
@@ -69,7 +65,7 @@ export default function Hero({
       <div className="section-settings absolute inset-0 h-fit top-50 z-10 space-y-6">
         <div className="flex gap-4">
           {/* Poster */}
-          <div className="relative w-30 sm:w-40 md:w-45 lg:w-57.5 aspect-2/3 shrink-0 overflow-hidden rounded-xl shadow-xl select-none">
+          <div className="relative w-30 sm:w-40 md:w-45 lg:w-57.5 aspect-2/3 shrink-0 overflow-hidden rounded-xl shadow-xl bg-surface-highest select-none">
             <img
               src={posterImg}
               alt={`${title} poster`}
@@ -83,7 +79,7 @@ export default function Hero({
               {title}
             </h1>
             {/* Rate & year & runtime */}
-            <div className="flex items-center gap-2 sm:gap-4 text-xs sm:text-sm text-muted-foreground divide-x divide-border-strong">
+            <div className="flex flex-wrap items-center gap-2 gap-y-3 sm:gap-4 text-xs sm:text-sm text-muted-foreground divide-x divide-border-strong">
               {/* rate */}
               <div
                 aria-label="Rate"
@@ -101,10 +97,19 @@ export default function Hero({
                 <span>{year}</span>
               </div>
               {/* Runtime */}
-              <div aria-label="Runtime" className="flex items-center gap-2">
-                <Clock size={18} aria-hidden="true" />
-                <span>{runTime}</span>
-              </div>
+              {runtime && (
+                <div aria-label="Runtime" className="flex gap-2">
+                  <Clock size={16} aria-hidden="true" />
+                  <span>{runTime}</span>
+                </div>
+              )}
+              {/* Seasons */}
+              {seasons && (
+                <div aria-label="Seasons" className="flex gap-2">
+                  <Tv size={16} aria-hidden="true" />
+                  <span>{seasons} Seasons</span>
+                </div>
+              )}
             </div>
             {/* Genres */}
             <div className="flex items-center flex-wrap gap-1 text-muted-foreground">

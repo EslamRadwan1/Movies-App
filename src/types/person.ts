@@ -14,6 +14,11 @@ export type Person = {
   known_for: (Movie | TvShow)[];
   media_type?: "person";
   character?: string;
+  roles: {
+    character: string;
+    episode_count: number;
+    credit_id: string;
+  }[];
 };
 export type PersonResponse = Response & {
   results: Person[];

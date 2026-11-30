@@ -1,0 +1,95 @@
+import { useParams } from "react-router-dom";
+import { useGetTvShowByIdQuery } from "../services/tmdbAPI";
+import SkeletonDetailsPage from "../components/loaders/SkeletonDetailsPage";
+import NotFound from "./NotFound";
+import { useState } from "react";
+import Hero from "../components/detailsPage/Hero";
+import Tabs from "../components/ui/Tabs";
+import OverviewTab from "../components/detailsPage/tabs/OverviewTab";
+import TrailerTab from "../components/detailsPage/tabs/TrailerTab";
+import CastTab from "../components/detailsPage/tabs/CastTab";
+import EpisodesTab from "../components/detailsPage/tabs/EpisodesTab";
+import SimilarWorks from "../components/detailsPage/SimilarWorks";
+import { Tv } from "lucide-react";
+
+export default function TvShowDetails() {
+  const { series_id } = useParams();
+  const seriesId = Number(series_id);
+  const { data, isLoading, isError } = useGetTvShowByIdQuery(seriesId);
+
+  const creators =
+    (data?.created_by.length ?? 0 > 0)
+      ? data?.created_by.map((c) => c.name).join(", ")
+      : data?.aggregate_credits.crew
+          .filter((p) => p.jobs.some((j) => j.job === "Director"))
+          .slice(0, 2)
+          .map((d) => d.name)
+          .join(", ");
+  const trailer =
+    data?.videos.results.find((t) => t.type === "Trailer") ||
+    data?.videos.results.find((t) => t.type === "Teaser");
+  const cast = data?.aggregate_credits.cast.slice(0, 15);
+
+  const [watchMode, setWatchMode] = useState(false);
+
+  if (isLoading) return <SkeletonDetailsPage />;
+
+  if (isError) return <NotFound />;
+
+  return (
+    <>
+      {data && (
+        <>
+          {/* Hero */}
+          <Hero
+            backdropPath={data.backdrop_path}
+            posterPath={data.poster_path}
+            title={data.name}
+            overview={data.overview}
+            genres={data.genres}
+            rate={data.vote_average}
+            releaseDate={data.first_air_date}
+            seasons={data.number_of_seasons}
+            handleWatchTrailerClick={() => setWatchMode(true)}
+          />
+
+          {/* Tabs */}
+          <Tabs
+            tabs={[
+              {
+                title: "Overview",
+                content: (
+                  <OverviewTab
+                    overview={data.overview}
+                    creators={creators ?? "N/A"}
+                    genres={data.genres}
+                    seasons={data.number_of_seasons}
+                    languages={data.spoken_languages}
+                    status={data.status}
+                    releaseDate={data.first_air_date}
+                    voteCount={data.vote_count}
+                  />
+                ),
+              },
+              { title: "Trailer", content: <TrailerTab trailer={trailer} /> },
+              {
+                title: "Episodes",
+                content: <EpisodesTab seasons={data.seasons} />,
+              },
+              { title: "Cast", content: <CastTab cast={cast} /> },
+            ]}
+            watchMode={watchMode}
+            resetWatchMode={() => setWatchMode(false)}
+          />
+
+          {/* Similar Serieses */}
+          <SimilarWorks
+            icon={<Tv strokeWidth={2.5} />}
+            title="Similar Series"
+            items={data.recommendations.results}
+          />
+        </>
+      )}
+    </>
+  );
+}

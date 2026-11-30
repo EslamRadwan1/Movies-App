@@ -15,7 +15,7 @@ export default function TrailerTab({ trailer }: TrailerTabProps) {
       <div className="relative">
         {isLoading && (
           <div className="absolute inset-0 ">
-            <div className="aspect-video bg-muted-foreground relative before:absolute before:top-1/2 before:left-1/2 before:-translate-1/2 before:size-10 before:rounded-full before:border-5 before:border-l-transparent before:border-white before:content-[''] before:animate-spin"></div>
+            <div className="aspect-video skeleton bg-surface-highest"></div>
           </div>
         )}
         <iframe

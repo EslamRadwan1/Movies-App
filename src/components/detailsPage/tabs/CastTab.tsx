@@ -11,7 +11,7 @@ export default function CastTab({ cast }: CastTabProps) {
       {cast?.map((actor) => (
         <div key={actor.id} className="group cursor-pointer">
           {/* Actor Image */}
-          <div className="size-27 rounded-full overflow-hidden mx-auto bg-muted-foreground outline-2 outline-transparent select-none transition-all duration-300 group-hover:outline-accent">
+          <div className="size-27 rounded-full overflow-hidden mx-auto bg-surface-highest outline-2 outline-transparent select-none transition-all duration-300 group-hover:outline-accent">
             <img
               src={
                 actor.profile_path
@@ -28,10 +28,10 @@ export default function CastTab({ cast }: CastTabProps) {
               {actor.name}
             </p>
             <span
-              title={actor.character}
+              title={actor.character || actor.roles[0].character || "Unknown"}
               className="text-[11px] text-muted-foreground line-clamp-1"
             >
-              {actor.character}
+              {actor.character || actor.roles[0].character || "Unknown"}
             </span>
           </div>
         </div>

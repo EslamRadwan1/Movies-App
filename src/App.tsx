@@ -8,6 +8,7 @@ import Trending from "./pages/Trending";
 import People from "./pages/People";
 import NotFound from "./pages/NotFound";
 import TvShowsWrapper from "./pages/TvShowsWrapper";
+import TvShowDetailsWrapper from "./pages/TvShowDetailsWrapper";
 
 function App() {
   return (
@@ -22,6 +23,7 @@ function App() {
         <Route path="tv-shows/">
           <Route index element={<TvShowsWrapper />} />
           <Route path=":category" element={<TvShowsWrapper />} />
+          <Route path="details/:series_id" element={<TvShowDetailsWrapper />} />
         </Route>
         <Route path="trending" element={<Trending />} />
         <Route path="person/popular" element={<People />} />

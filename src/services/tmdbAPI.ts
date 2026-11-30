@@ -5,7 +5,12 @@ import type {
   MoviesResponse,
   TypesOfMovies,
 } from "../types/movie";
-import type { TvShowResponse, TypesOfTvShows } from "../types/tvShow";
+import type {
+  EpisodesSeasonType,
+  TvShowDetails,
+  TvShowResponse,
+  TypesOfTvShows,
+} from "../types/tvShow";
 import type { PersonResponse } from "../types/person";
 
 type pageArg = {
@@ -17,6 +22,7 @@ type GetMoviesArgs = pageArg & {
 type GetTvShowsArgs = pageArg & {
   category: TypesOfTvShows;
 };
+type GetEpisodesArgs = { series_id: number; season_number: number };
 
 const token =
   "eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiI4ZTk2NDBhNDg5M2U5ZWRmYWMxOWVhNTNiYWExZTkyNiIsIm5iZiI6MTc5NDI1MDk3Mi41NjQ5OTk4LCJzdWIiOiI2YWYyMThkYzFkNjFlYWVmNDAxNTUwNzYiLCJzY29wZXMiOlsiYXBpX3JlYWQiXSwidmVyc2lvbiI6MX0.lqkzqznohocnUCTWy486WEk-yKaIVS1cfY-cC2QDV9E";
@@ -50,6 +56,17 @@ export const tmdbApi = createApi({
         `tv/${category}?language=en-US&page=${page}`,
       providesTags: ["tv"],
     }),
+    getTvShowById: builder.query<TvShowDetails, number>({
+      query: (series_id) =>
+        `tv/${series_id}?append_to_response=aggregate_credits,videos,recommendations&language=en-US`,
+    }),
+    getTvShowEpisodesBySeason: builder.query<
+      EpisodesSeasonType,
+      GetEpisodesArgs
+    >({
+      query: ({ series_id, season_number }) =>
+        `tv/${series_id}/season/${season_number}?language=en-US`,
+    }),
     getPopularPersons: builder.query<PersonResponse, pageArg>({
       query: ({ page = 1 }) => `person/popular?language=en-US&page=${page}`,
       providesTags: ["persons"],
@@ -63,4 +80,6 @@ export const {
   useGetTvShowsQuery,
   useGetPopularPersonsQuery,
   useGetMovieByIdQuery,
+  useGetTvShowByIdQuery,
+  useGetTvShowEpisodesBySeasonQuery,
 } = tmdbApi;

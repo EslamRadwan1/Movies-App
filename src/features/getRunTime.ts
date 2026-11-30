@@ -1,0 +1,7 @@
+export function getRunTime(runtime?: number): string {
+  if (!runtime) return " ";
+  const hours = (runtime / 60).toFixed();
+  const minutes = runtime % 60;
+
+  return `${hours}h ${minutes}m`;
+}

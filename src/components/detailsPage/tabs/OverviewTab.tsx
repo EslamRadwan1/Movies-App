@@ -1,8 +1,10 @@
 type OverViewTabProps = {
   overview: string;
-  director: string;
+  director?: string;
+  creators?: string;
   genres: { id: number; name: string }[];
-  runtime: number;
+  runtime?: number;
+  seasons?: number;
   languages: { english_name: string }[];
   status: string;
   releaseDate: string;
@@ -71,8 +73,10 @@ function getVotecount(voteCount: number): string {
 export default function OverviewTab({
   overview,
   director,
+  creators,
   genres,
   runtime,
+  seasons,
   languages,
   status,
   releaseDate,
@@ -90,20 +94,38 @@ export default function OverviewTab({
       {/* Details */}
       <table className="flex-1">
         <tbody>
+          {/* Movie Director */}
+          {director && (
+            <tr>
+              <td className="pb-6 pr-14 text-muted-foreground/60">Director</td>
+              <td className="pb-6 text-muted-foreground">{director}</td>
+            </tr>
+          )}
+          {/* Series Creators */}
+          {creators && (
+            <tr>
+              <td className="pb-6 pr-14 text-muted-foreground/60">Creators</td>
+              <td className="pb-6 text-muted-foreground">{creators}</td>
+            </tr>
+          )}
           <tr>
-            <td className="pb-6 pr-14 text-muted-foreground/60">Director</td>
-            <td className="pb-6 text-muted-foreground">{director}</td>
-          </tr>
-          <tr>
-            <td className="pb-6 text-muted-foreground/60">Genre</td>
+            <td className="pb-6 text-muted-foreground/60">Genres</td>
             <td className="pb-6 text-muted-foreground">
-              {genres.map((genre) => `${genre.name}, `)}
+              {genres.map((genre) => `${genre.name}`).join(", ")}
             </td>
           </tr>
-          <tr>
-            <td className="pb-6 text-muted-foreground/60">Runtime</td>
-            <td className="pb-6 text-muted-foreground">{runTime}</td>
-          </tr>
+          {runtime && (
+            <tr>
+              <td className="pb-6 text-muted-foreground/60">Runtime</td>
+              <td className="pb-6 text-muted-foreground">{runTime}</td>
+            </tr>
+          )}
+          {seasons && (
+            <tr>
+              <td className="pb-6 text-muted-foreground/60">Seasons</td>
+              <td className="pb-6 text-muted-foreground">{seasons}</td>
+            </tr>
+          )}
           <tr>
             <td className="pb-6 text-muted-foreground/60">Language</td>
             <td className="pb-6 text-muted-foreground">
