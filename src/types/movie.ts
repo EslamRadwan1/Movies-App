@@ -44,7 +44,7 @@ export type MovieDetails = Movie & {
   runtime: number;
   spoken_languages: {
     english_name: string;
-    iso_639_1: string;
+    iso_639_1: string | null;
     name: string;
   }[];
   status: string;

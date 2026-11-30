@@ -11,7 +11,7 @@ import type {
   TvShowResponse,
   TypesOfTvShows,
 } from "../types/tvShow";
-import type { PersonResponse } from "../types/person";
+import type { PersonDetails, PersonResponse } from "../types/person";
 
 type pageArg = {
   page?: number;
@@ -71,6 +71,10 @@ export const tmdbApi = createApi({
       query: ({ page = 1 }) => `person/popular?language=en-US&page=${page}`,
       providesTags: ["persons"],
     }),
+    getPersonById: builder.query<PersonDetails, number>({
+      query: (person_id) =>
+        `person/${person_id}?append_to_response=combined_credits,images&language=en-US`,
+    }),
   }),
 });
 
@@ -82,4 +86,5 @@ export const {
   useGetMovieByIdQuery,
   useGetTvShowByIdQuery,
   useGetTvShowEpisodesBySeasonQuery,
+  useGetPersonByIdQuery,
 } = tmdbApi;

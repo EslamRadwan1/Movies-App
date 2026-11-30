@@ -1,17 +1,22 @@
 import { Eye, Heart, TrendingUp } from "lucide-react";
 import type { Person } from "../../types/person";
 import noImg from "../../assets/no-img.webp";
+import { useNavigate } from "react-router-dom";
 
 type PersonCardProps = {
   item: Person;
 };
 
 export default function PersonCard({ item }: PersonCardProps) {
+  const navigate = useNavigate();
   const poster = item.profile_path
     ? `https://image.tmdb.org/t/p/h632${item.profile_path}`
     : noImg;
   return (
-    <article className="group rounded-lg overflow-hidden cursor-pointer hover:drop-shadow-lg select-none">
+    <article
+      onClick={() => navigate(`/person/popular/details/${item.id}`)}
+      className="group rounded-lg overflow-hidden cursor-pointer hover:drop-shadow-lg select-none"
+    >
       {/* Poster */}
       <div className="relative aspect-2/3 overflow-hidden bg-surface-highest">
         <img

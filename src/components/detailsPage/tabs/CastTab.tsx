@@ -1,15 +1,21 @@
 import type { Person } from "../../../types/person";
 import noImg from "../../../assets/no-img.webp";
+import { useNavigate } from "react-router-dom";
 
 type CastTabProps = {
   cast?: Person[];
 };
 
 export default function CastTab({ cast }: CastTabProps) {
+  const navigate = useNavigate();
   return (
     <article className="grid grid-cols-3 sm:grid-cols-6 lg:grid-cols-8 xl:grid-cols-10 gap-4">
       {cast?.map((actor) => (
-        <div key={actor.id} className="group cursor-pointer">
+        <div
+          key={actor.id}
+          onClick={() => navigate(`/person/popular/details/${actor.id}`)}
+          className="group cursor-pointer"
+        >
           {/* Actor Image */}
           <div className="size-27 rounded-full overflow-hidden mx-auto bg-surface-highest outline-2 outline-transparent select-none transition-all duration-300 group-hover:outline-accent">
             <img

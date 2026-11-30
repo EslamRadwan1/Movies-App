@@ -20,6 +20,40 @@ export type Person = {
     credit_id: string;
   }[];
 };
+
+export type PersonDetails = {
+  adult: boolean;
+  id: number;
+  name: string;
+  biography: string;
+  birthday: string | null;
+  deathday: string | null;
+  gender: number;
+  known_for_department: string;
+  place_of_birth: string | null;
+  popularity: number;
+  profile_path: string | null;
+  images: {
+    profiles: Image[];
+  };
+  combined_credits: {
+    cast: (Movie | TvShow)[];
+    crew: (Movie | TvShow)[];
+  };
+  also_known_as: string[];
+};
+
+export type Image = {
+  aspect_ratio: number;
+  width: number;
+  height: number;
+  file_path: string | null;
+  iso_639_1: string | null;
+  iso_3166_1: string | null;
+  vote_average: number;
+  vote_count: number;
+};
+
 export type PersonResponse = Response & {
   results: Person[];
 };

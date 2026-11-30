@@ -7,7 +7,7 @@ import type { TvShow } from "../../types/tvShow";
 type SimilarWorksProps = {
   icon: React.ReactNode;
   title: string;
-  items: Movie[] | TvShow[];
+  items: (Movie | TvShow)[];
 };
 
 export default function SimilarWorks({

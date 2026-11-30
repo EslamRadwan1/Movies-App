@@ -51,7 +51,7 @@ export type TvShowDetails = TvShow & {
   }[];
   spoken_languages: {
     english_name: string;
-    iso_639_1: string;
+    iso_639_1: string | null;
     name: string;
   }[];
   status: string;
@@ -110,7 +110,7 @@ export type EpisodesSeasonType = {
     show_id: number;
     still_path: string;
     vote_average: number;
-    vote_count: number
+    vote_count: number;
   }[];
   air_date: string;
   poster_path: string;

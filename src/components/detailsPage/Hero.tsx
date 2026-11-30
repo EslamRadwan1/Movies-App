@@ -2,10 +2,15 @@ import {
   Bookmark,
   CalendarDays,
   Clock,
+  ImagePlay,
+  Mars,
+  NonBinary,
   Play,
   Share2,
   Star,
+  TrendingUp,
   Tv,
+  Venus,
 } from "lucide-react";
 import noImg from "../../assets/no-img.webp";
 import { getRunTime } from "../../features/getRunTime";
@@ -14,12 +19,16 @@ type HeroProps = {
   backdropPath: string | null;
   title: string;
   posterPath: string | null;
-  rate: number;
-  releaseDate: string;
+  rate?: number;
+  releaseDate?: string;
   runtime?: number;
   seasons?: number;
-  genres: { id: number; name: string }[];
+  genres?: { id: number; name: string }[];
   overview: string;
+  department?: string;
+  popularity?: number;
+  gender?: number;
+  isPerson?: boolean;
   handleWatchTrailerClick: () => void;
 };
 
@@ -33,6 +42,10 @@ export default function Hero({
   seasons,
   genres,
   overview,
+  department,
+  popularity,
+  gender,
+  isPerson,
   handleWatchTrailerClick,
 }: HeroProps) {
   const backgroundImg = backdropPath
@@ -42,8 +55,9 @@ export default function Hero({
   const posterImg = posterPath
     ? `https://image.tmdb.org/t/p/w342${posterPath}`
     : noImg;
-  const year = releaseDate.split("-")[0];
+  const year = releaseDate?.split("-")[0];
   const runTime = getRunTime(runtime);
+  const genderName = gender === 1 ? "Female" : gender === 2 ? "Male" : "Other";
 
   return (
     <section>
@@ -81,30 +95,61 @@ export default function Hero({
             {/* Rate & year & runtime */}
             <div className="flex flex-wrap items-center gap-2 gap-y-3 sm:gap-4 text-xs sm:text-sm text-muted-foreground divide-x divide-border-strong">
               {/* rate */}
-              <div
-                aria-label="Rate"
-                className="flex gap-2 pr-2 sm:pr-4 text-yellow-600 dark:text-yellow-400"
-              >
-                <Star size={16} fill="currentColor" aria-hidden="true" />
-                <span>{rate?.toFixed(1) || "N/A"}</span>
-              </div>
+              {(rate || rate === 0) && (
+                <div
+                  aria-label="Rate"
+                  className="flex gap-2 pr-2 sm:pr-4 text-yellow-600 dark:text-yellow-400"
+                >
+                  <Star size={16} fill="currentColor" aria-hidden="true" />
+                  <span>{rate?.toFixed(1) ?? "N/A"}</span>
+                </div>
+              )}
+              {/* popularity */}
+              {(popularity || popularity === 0) && (
+                <div
+                  aria-label="Popularity"
+                  className="flex gap-2 pr-2 sm:pr-4 text-accent"
+                >
+                  <TrendingUp
+                    size={16}
+                    fill="currentColor"
+                    aria-hidden="true"
+                  />
+                  <span>{popularity?.toFixed(1) || "N/A"}</span>
+                </div>
+              )}
               {/* Release Year */}
-              <div
-                aria-label="Release Year"
-                className="flex gap-2 pr-2 sm:pr-4"
-              >
-                <CalendarDays size={16} aria-hidden="true" />
-                <span>{year}</span>
-              </div>
+              {releaseDate && (
+                <div
+                  aria-label="Release Year"
+                  className="flex gap-2 pr-2 sm:pr-4"
+                >
+                  <CalendarDays size={16} aria-hidden="true" />
+                  <span>{year}</span>
+                </div>
+              )}
+              {/* Gender */}
+              {(gender || gender === 0) && (
+                <div aria-label="Gender" className="flex gap-2 pr-2 sm:pr-4">
+                  {gender === 1 ? (
+                    <Venus size={16} aria-hidden="true" />
+                  ) : gender === 2 ? (
+                    <Mars size={16} aria-hidden="true" />
+                  ) : (
+                    <NonBinary size={16} aria-hidden="true" />
+                  )}
+                  <span>{genderName}</span>
+                </div>
+              )}
               {/* Runtime */}
-              {runtime && (
+              {(runtime || runtime === 0) && (
                 <div aria-label="Runtime" className="flex gap-2">
                   <Clock size={16} aria-hidden="true" />
                   <span>{runTime}</span>
                 </div>
               )}
               {/* Seasons */}
-              {seasons && (
+              {(seasons || seasons === 0) && (
                 <div aria-label="Seasons" className="flex gap-2">
                   <Tv size={16} aria-hidden="true" />
                   <span>{seasons} Seasons</span>
@@ -112,16 +157,27 @@ export default function Hero({
               )}
             </div>
             {/* Genres */}
-            <div className="flex items-center flex-wrap gap-1 text-muted-foreground">
-              {genres.map((genre) => (
-                <p
-                  key={genre.id}
-                  className="w-fit py-1.5 px-2.5 text-xs bg-black/5 border border-border rounded-full"
-                >
-                  {genre.name}
-                </p>
-              ))}
-            </div>
+            {genres && (
+              <div className="flex items-center flex-wrap gap-1 text-muted-foreground">
+                {genres.map((genre) => (
+                  <p
+                    key={genre.id}
+                    className="w-fit py-1.5 px-2.5 text-xs bg-black/5 border border-border rounded-full"
+                  >
+                    {genre.name}
+                  </p>
+                ))}
+              </div>
+            )}
+            {/* Department */}
+            {department && (
+              <p
+                key={department}
+                className="w-fit py-1.5 px-2.5 text-xs bg-black/5 border text-muted-foreground border-border rounded-full"
+              >
+                {department}
+              </p>
+            )}
             {/* Overview */}
             <p className="hidden sm:line-clamp-2 md:line-clamp-3 my-6 text-muted-foreground w-full sm:w-[80%]">
               {overview}
@@ -159,8 +215,17 @@ export default function Hero({
             onClick={handleWatchTrailerClick}
             className="flex-1 flex items-center justify-center gap-2 px-4 py-3 border border-accent rounded-full text-on-accent-container text-sm font-semibold bg-accent-container cursor-pointer transition-all duration-300 hover:bg-accent"
           >
-            <Play size={20} fill="currentColor" aria-hidden="true" />
-            Watch Trailer
+            {isPerson ? (
+              <>
+                <ImagePlay size={20} aria-hidden="true" />
+                Show Gallery
+              </>
+            ) : (
+              <>
+                <Play size={20} fill="currentColor" aria-hidden="true" />
+                Watch Trailer
+              </>
+            )}
           </button>
           <button
             aria-label="Add to Watchlist"
