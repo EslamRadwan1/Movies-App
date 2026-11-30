@@ -10,7 +10,12 @@ type ImageTabProps = {
 export default function ImagesTab({ name, profiles }: ImageTabProps) {
   const [selectedImage, setSelectedImage] = useState("");
 
-  if (!profiles || profiles.length === 0) return <p className="text-center text-muted-foreground p-4">No Images to show.</p>;
+  if (!profiles || profiles.length === 0)
+    return (
+      <p className="text-center text-muted-foreground p-4">
+        No Images to show.
+      </p>
+    );
 
   return (
     <article className="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2">

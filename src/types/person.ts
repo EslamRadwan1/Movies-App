@@ -14,7 +14,7 @@ export type Person = {
   known_for: (Movie | TvShow)[];
   media_type?: "person";
   character?: string;
-  roles: {
+  roles?: {
     character: string;
     episode_count: number;
     credit_id: string;

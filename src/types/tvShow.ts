@@ -1,4 +1,4 @@
-import type { Person } from "./person";
+import type { Image, Person } from "./person";
 import type { Response } from "./response";
 import type { TrailerType } from "./trailer";
 
@@ -79,6 +79,11 @@ export type TvShowDetails = TvShow & {
   seasons: Season[];
   videos: {
     results: TrailerType[];
+  };
+  images: {
+    backdrops: Image[];
+    logos: Image[];
+    posters: Image[];
   };
   recommendations: TvShowResponse;
 };

@@ -3,14 +3,22 @@ import noImg from "../../../assets/no-img.webp";
 import { useNavigate } from "react-router-dom";
 
 type CastTabProps = {
-  cast?: Person[];
+  cast: Person[];
 };
 
 export default function CastTab({ cast }: CastTabProps) {
   const navigate = useNavigate();
+
+  if (!cast || cast.length === 0)
+    return (
+      <p className="text-center text-muted-foreground p-4">
+        No cast available to show.
+      </p>
+    );
+
   return (
     <article className="grid grid-cols-3 sm:grid-cols-6 lg:grid-cols-8 xl:grid-cols-10 gap-4">
-      {cast?.map((actor) => (
+      {cast.map((actor) => (
         <div
           key={actor.id}
           onClick={() => navigate(`/person/popular/details/${actor.id}`)}
@@ -34,10 +42,18 @@ export default function CastTab({ cast }: CastTabProps) {
               {actor.name}
             </p>
             <span
-              title={actor.character || actor.roles[0].character || "Unknown"}
+              title={
+                actor.character ||
+                (actor.roles
+                  ? actor.roles[0].character || "Unknown"
+                  : "Unknown")
+              }
               className="text-[11px] text-muted-foreground line-clamp-1"
             >
-              {actor.character || actor.roles[0].character || "Unknown"}
+              {actor.character ||
+                (actor.roles
+                  ? actor.roles[0].character || "Unknown"
+                  : "Unknown")}
             </span>
           </div>
         </div>

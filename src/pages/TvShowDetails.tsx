@@ -11,6 +11,7 @@ import CastTab from "../components/detailsPage/tabs/CastTab";
 import EpisodesTab from "../components/detailsPage/tabs/EpisodesTab";
 import SimilarWorks from "../components/detailsPage/SimilarWorks";
 import { Tv } from "lucide-react";
+import ImagesTab from "../components/detailsPage/tabs/ImagesTab";
 
 export default function TvShowDetails() {
   const { series_id } = useParams();
@@ -28,7 +29,6 @@ export default function TvShowDetails() {
   const trailer =
     data?.videos.results.find((t) => t.type === "Trailer") ||
     data?.videos.results.find((t) => t.type === "Teaser");
-  const cast = data?.aggregate_credits.cast.slice(0, 15);
 
   const [watchMode, setWatchMode] = useState(false);
 
@@ -76,7 +76,21 @@ export default function TvShowDetails() {
                 title: "Episodes",
                 content: <EpisodesTab seasons={data.seasons} />,
               },
-              { title: "Cast", content: <CastTab cast={cast} /> },
+              {
+                title: "Cast",
+                content: (
+                  <CastTab cast={data.aggregate_credits.cast.slice(0, 15)} />
+                ),
+              },
+              {
+                title: "Gallery",
+                content: (
+                  <ImagesTab
+                    name={data.name}
+                    profiles={data.images.posters.slice(0, 20)}
+                  />
+                ),
+              },
             ]}
             watchMode={watchMode}
             resetWatchMode={() => setWatchMode(false)}

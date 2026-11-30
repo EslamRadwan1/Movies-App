@@ -10,6 +10,7 @@ import SimilarWorks from "../components/detailsPage/SimilarWorks";
 import { Film } from "lucide-react";
 import SkeletonDetailsPage from "../components/loaders/SkeletonDetailsPage";
 import NotFound from "./NotFound";
+import ImagesTab from "../components/detailsPage/tabs/ImagesTab";
 
 export default function MovieDetails() {
   const { movie_id } = useParams();
@@ -21,7 +22,6 @@ export default function MovieDetails() {
   const trailer =
     data?.videos.results.find((t) => t.type === "Trailer") ||
     data?.videos.results.find((t) => t.type === "Teaser");
-  const cast = data?.credits.cast.slice(0, 15);
 
   const [watchMode, setWatchMode] = useState(false);
 
@@ -65,7 +65,19 @@ export default function MovieDetails() {
                 ),
               },
               { title: "Trailer", content: <TrailerTab trailer={trailer} /> },
-              { title: "Cast", content: <CastTab cast={cast} /> },
+              {
+                title: "Cast",
+                content: <CastTab cast={data.credits.cast.slice(0, 15)} />,
+              },
+              {
+                title: "Gallery",
+                content: (
+                  <ImagesTab
+                    name={data.title}
+                    profiles={data.images.posters.slice(0, 20)}
+                  />
+                ),
+              },
             ]}
             watchMode={watchMode}
             resetWatchMode={() => setWatchMode(false)}

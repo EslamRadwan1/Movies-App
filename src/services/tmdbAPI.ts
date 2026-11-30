@@ -49,7 +49,7 @@ export const tmdbApi = createApi({
     }),
     getMovieById: builder.query<MovieDetails, number>({
       query: (movie_id) =>
-        `movie/${movie_id}?append_to_response=credits,videos,recommendations&language=en-US`,
+        `movie/${movie_id}?append_to_response=credits,videos,images,recommendations&language=en-US`,
     }),
     getTvShows: builder.query<TvShowResponse, GetTvShowsArgs>({
       query: ({ category, page = 1 }) =>
@@ -58,7 +58,7 @@ export const tmdbApi = createApi({
     }),
     getTvShowById: builder.query<TvShowDetails, number>({
       query: (series_id) =>
-        `tv/${series_id}?append_to_response=aggregate_credits,videos,recommendations&language=en-US`,
+        `tv/${series_id}?append_to_response=aggregate_credits,videos,images,recommendations&language=en-US`,
     }),
     getTvShowEpisodesBySeason: builder.query<
       EpisodesSeasonType,

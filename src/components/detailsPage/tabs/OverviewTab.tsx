@@ -1,3 +1,4 @@
+import { getRunTime } from "../../../features/getRunTime";
 import useOpen from "../../../hooks/useOpen";
 
 type OverViewTabProps = {
@@ -19,13 +20,6 @@ type OverViewTabProps = {
   popularity?: number;
 };
 
-function getRunTime(runtime?: number): string {
-  if (!runtime) return " ";
-  const hours = (runtime / 60).toFixed();
-  const minutes = runtime % 60;
-
-  return `${hours}h ${minutes}m`;
-}
 function getFullDate(releaseDate: string): string {
   const date = new Date(releaseDate);
   const day = date.getDate();
@@ -147,7 +141,7 @@ export default function OverviewTab({
               <td className="pb-6 text-muted-foreground">{seasons}</td>
             </tr>
           )}
-          {languages && (
+          {languages && languages.length > 0 && (
             <tr>
               <td className="pb-6 pr-14 text-muted-foreground/60">Language</td>
               <td className="pb-6 text-muted-foreground">

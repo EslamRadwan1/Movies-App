@@ -23,7 +23,7 @@ export default function Tabs({ tabs, watchMode, resetWatchMode }: TabsProps) {
   return (
     <section className="section-settings -mt-15">
       {/* Tabs Title */}
-      <div className="sticky top-20 flex items-center border-b border-border-strong bg-background select-none z-2">
+      <div className="sticky top-20 z-2 flex items-center border-b border-border-strong bg-background select-none overflow-x-auto scrollbar-none">
         {tabs.map(({ title }, index) => (
           <span
             key={title + index}

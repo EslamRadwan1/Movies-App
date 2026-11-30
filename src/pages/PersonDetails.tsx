@@ -70,7 +70,7 @@ export default function PersonDetails() {
                 ),
               },
               {
-                title: "Images",
+                title: "Gallery",
                 content: (
                   <ImagesTab name={data.name} profiles={data.images.profiles} />
                 ),
