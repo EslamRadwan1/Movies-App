@@ -7,6 +7,7 @@ import {
   Heart,
   House,
   Play,
+  RotateCcwClock,
   Star,
   TextAlignJustify,
   Tv,
@@ -112,6 +113,11 @@ const othersList = [
     name: "Watchlist",
     path: "/watchlist",
     icon: <Heart size={16} />,
+  },
+  {
+    name: "History",
+    path: "/history",
+    icon: <RotateCcwClock size={16} />,
   },
 ];
 

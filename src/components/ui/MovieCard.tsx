@@ -37,6 +37,12 @@ export default function MovieCard({ item, media_type }: MovieCardProps) {
   const isInWatchlist = watchlistItems.some(
     (watchlistItem) => watchlistItem.id === item.id,
   );
+  const historyItems = useAppSelector((state) => state.history);
+  const isInHistory = historyItems.some(
+    (historyItem) =>
+      historyItem.id === item.id &&
+      historyItem.media_type === (item.media_type || media_type),
+  );
 
   return (
     <article
@@ -95,7 +101,7 @@ export default function MovieCard({ item, media_type }: MovieCardProps) {
             <Eye
               size={12}
               nonScalingStroke
-              className="text-muted-foreground/70"
+              className={`${isInHistory ? "text-red-400" : "text-muted-foreground/70"}`}
             />
 
             {/* rate */}

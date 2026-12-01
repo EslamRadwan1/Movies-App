@@ -11,17 +11,21 @@ const watchlistSlice = createSlice({
     addToWatchlist: (state, action: PayloadAction<WatchlistItem>) => {
       const item = action.payload;
       const alreadyExists = state.some(
-        (existingItem) => existingItem.id === item.id,
+        (existingItem) =>
+          existingItem.id === item.id &&
+          existingItem.media_type === item.media_type,
       );
       if (!alreadyExists) {
         state.push(item);
         toLocalStorage(watchlistKey, state);
       }
     },
-    removeFromWatchlist: (state, action: PayloadAction<number>) => {
-      const itemId = action.payload;
+    removeFromWatchlist: (state, action: PayloadAction<WatchlistItem>) => {
+      const item = action.payload;
       const index = state.findIndex(
-        (existingItem) => existingItem?.id === itemId,
+        (existingItem) =>
+          existingItem?.id === item.id &&
+          existingItem?.media_type === item.media_type,
       );
       if (index !== -1) {
         state.splice(index, 1);

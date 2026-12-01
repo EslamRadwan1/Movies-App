@@ -16,7 +16,13 @@ export default function PersonCard({ item }: PersonCardProps) {
 
   const watchlistItems = useAppSelector((state) => state.watchlist);
   const isInWatchlist = watchlistItems.some(
-    (watchlistItem) => watchlistItem.id === item.id,
+    (watchlistItem) =>
+      watchlistItem.id === item.id && watchlistItem.media_type === "person",
+  );
+  const historyItems = useAppSelector((state) => state.history);
+  const isInHistory = historyItems.some(
+    (historyItem) =>
+      historyItem.id === item.id && historyItem.media_type === "person",
   );
 
   return (
@@ -68,7 +74,7 @@ export default function PersonCard({ item }: PersonCardProps) {
             <Eye
               size={12}
               nonScalingStroke
-              className="text-muted-foreground/70"
+              className={`${isInHistory ? "text-red-400" : "text-muted-foreground/70"}`}
             />
           </div>
         </div>

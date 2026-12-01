@@ -3,7 +3,7 @@ import { useGetPersonByIdQuery } from "../services/tmdbAPI";
 import NotFound from "./NotFound";
 import SkeletonDetailsPage from "../components/loaders/SkeletonDetailsPage";
 import Hero from "../components/detailsPage/Hero";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Tabs from "../components/ui/Tabs";
 import OverviewTab from "../components/detailsPage/tabs/OverviewTab";
 import ImagesTab from "../components/detailsPage/tabs/ImagesTab";
@@ -14,6 +14,7 @@ import {
   addToWatchlist,
   removeFromWatchlist,
 } from "../features/watchlist/watchlistSlice";
+import { addToHistory } from "../features/history/historySlice";
 
 export default function PersonDetails() {
   const { person_id } = useParams();
@@ -40,9 +41,24 @@ export default function PersonDetails() {
   const watchlistItems = useAppSelector((state) => state.watchlist);
   const isInWatchlist = watchlistItems.some((item) => item.id === personId);
   const handleOperationsWithWatchlist = () => {
-    if (isInWatchlist) dispatch(removeFromWatchlist(personId));
+    if (isInWatchlist && data)
+      dispatch(removeFromWatchlist({ ...data, media_type: "person" }));
     else if (data) dispatch(addToWatchlist({ ...data, media_type: "person" }));
   };
+
+  useEffect(() => {
+    if (data)
+      dispatch(
+        addToHistory({
+          id: data.id,
+          media_type: "person",
+          name: data.name,
+          profile_path: data.profile_path,
+          popularity: data.popularity,
+          visitedAt: Date.now(),
+        }),
+      );
+  }, [personId, data, dispatch]);
 
   if (isLoading) return <SkeletonDetailsPage />;
 

@@ -4,7 +4,7 @@ import Hero from "../components/detailsPage/Hero";
 import Tabs from "../components/ui/Tabs";
 import OverviewTab from "../components/detailsPage/tabs/OverviewTab";
 import TrailerTab from "../components/detailsPage/tabs/TrailerTab";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import CastTab from "../components/detailsPage/tabs/CastTab";
 import SimilarWorks from "../components/detailsPage/SimilarWorks";
 import { Film } from "lucide-react";
@@ -19,6 +19,7 @@ import {
   removeFromWatchlist,
 } from "../features/watchlist/watchlistSlice";
 import { useAppDispatch, useAppSelector } from "../app/hooks";
+import { addToHistory } from "../features/history/historySlice";
 
 export default function MovieDetails() {
   const { movie_id } = useParams();
@@ -38,9 +39,25 @@ export default function MovieDetails() {
   const isInWatchlist = watchlistItems.some((item) => item.id === movieId);
 
   const handleOperationsWithWatchlist = () => {
-    if (isInWatchlist) dispatch(removeFromWatchlist(movieId));
+    if (isInWatchlist && data)
+      dispatch(removeFromWatchlist({ ...data, media_type: "movie" }));
     else if (data) dispatch(addToWatchlist({ ...data, media_type: "movie" }));
   };
+
+  useEffect(() => {
+    if (data)
+      dispatch(
+        addToHistory({
+          id: data.id,
+          media_type: "movie",
+          title: data.title,
+          poster_path: data.poster_path,
+          release_date: data.release_date,
+          vote_average: data.vote_average,
+          visitedAt: Date.now(),
+        }),
+      );
+  }, [movieId, data, dispatch]);
 
   if (isLoading) return <SkeletonDetailsPage />;
 

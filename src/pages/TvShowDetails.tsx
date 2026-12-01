@@ -2,7 +2,7 @@ import { useParams } from "react-router-dom";
 import { useGetTvShowByIdQuery } from "../services/tmdbAPI";
 import SkeletonDetailsPage from "../components/loaders/SkeletonDetailsPage";
 import NotFound from "./NotFound";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Hero from "../components/detailsPage/Hero";
 import Tabs from "../components/ui/Tabs";
 import OverviewTab from "../components/detailsPage/tabs/OverviewTab";
@@ -19,6 +19,7 @@ import {
   addToWatchlist,
   removeFromWatchlist,
 } from "../features/watchlist/watchlistSlice";
+import { addToHistory } from "../features/history/historySlice";
 
 export default function TvShowDetails() {
   const { series_id } = useParams();
@@ -43,9 +44,25 @@ export default function TvShowDetails() {
   const isInWatchlist = watchlistItems.some((item) => item.id === seriesId);
 
   const handleOperationsWithWatchlist = () => {
-    if (isInWatchlist) dispatch(removeFromWatchlist(seriesId));
+    if (isInWatchlist && data)
+      dispatch(removeFromWatchlist({ ...data, media_type: "tv" }));
     else if (data) dispatch(addToWatchlist({ ...data, media_type: "tv" }));
   };
+
+  useEffect(() => {
+    if (data)
+      dispatch(
+        addToHistory({
+          id: data.id,
+          media_type: "tv",
+          name: data.name,
+          poster_path: data.poster_path,
+          first_air_date: data.first_air_date,
+          vote_average: data.vote_average,
+          visitedAt: Date.now(),
+        }),
+      );
+  }, [seriesId, data, dispatch]);
 
   if (isLoading) return <SkeletonDetailsPage />;
 
