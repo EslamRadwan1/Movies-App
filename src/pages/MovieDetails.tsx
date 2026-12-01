@@ -11,6 +11,9 @@ import { Film } from "lucide-react";
 import SkeletonDetailsPage from "../components/loaders/SkeletonDetailsPage";
 import NotFound from "./NotFound";
 import ImagesTab from "../components/detailsPage/tabs/ImagesTab";
+import { getRunTime } from "../features/getRunTime";
+import { getFullDate } from "../features/getFullDate";
+import { getVotecount } from "../features/getVoteCount";
 
 export default function MovieDetails() {
   const { movie_id } = useParams();
@@ -54,13 +57,31 @@ export default function MovieDetails() {
                 content: (
                   <OverviewTab
                     overview={data.overview}
-                    director={director?.name ?? "N/A"}
-                    genres={data.genres}
-                    runtime={data.runtime}
-                    languages={data.spoken_languages}
-                    status={data.status}
-                    releaseDate={data.release_date}
-                    voteCount={data.vote_count}
+                    overviewDetails={[
+                      { label: "Director", value: director?.name ?? "N/A" },
+                      {
+                        label: "Genres",
+                        value:
+                          data.genres.map((g) => g.name).join(", ") || "N/A",
+                      },
+                      { label: "Runtime", value: getRunTime(data.runtime) },
+                      {
+                        label: "Languages",
+                        value:
+                          data.spoken_languages
+                            .map((l) => l.english_name)
+                            .join(", ") || "N/A",
+                      },
+                      { label: "Status", value: data.status },
+                      {
+                        label: "Release Date",
+                        value: getFullDate(data.release_date),
+                      },
+                      {
+                        label: "Vote Count",
+                        value: getVotecount(data.vote_count),
+                      },
+                    ]}
                   />
                 ),
               },

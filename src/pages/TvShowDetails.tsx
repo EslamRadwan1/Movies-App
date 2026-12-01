@@ -12,6 +12,8 @@ import EpisodesTab from "../components/detailsPage/tabs/EpisodesTab";
 import SimilarWorks from "../components/detailsPage/SimilarWorks";
 import { Tv } from "lucide-react";
 import ImagesTab from "../components/detailsPage/tabs/ImagesTab";
+import { getFullDate } from "../features/getFullDate";
+import { getVotecount } from "../features/getVoteCount";
 
 export default function TvShowDetails() {
   const { series_id } = useParams();
@@ -61,13 +63,34 @@ export default function TvShowDetails() {
                 content: (
                   <OverviewTab
                     overview={data.overview}
-                    creators={creators ?? "N/A"}
-                    genres={data.genres}
-                    seasons={data.number_of_seasons}
-                    languages={data.spoken_languages}
-                    status={data.status}
-                    releaseDate={data.first_air_date}
-                    voteCount={data.vote_count}
+                    overviewDetails={[
+                      {
+                        label: "Creators",
+                        value: creators || "N/A",
+                      },
+                      {
+                        label: "Genres",
+                        value:
+                          data.genres.map((g) => g.name).join(", ") || "N/A",
+                      },
+                      { label: "Seasons", value: data.number_of_seasons },
+                      {
+                        label: "Languages",
+                        value:
+                          data.spoken_languages
+                            .map((l) => l.english_name)
+                            .join(", ") || "N/A",
+                      },
+                      { label: "Status", value: data.status },
+                      {
+                        label: "Release Date",
+                        value: getFullDate(data.first_air_date),
+                      },
+                      {
+                        label: "Vote Count",
+                        value: getVotecount(data.vote_count),
+                      },
+                    ]}
                   />
                 ),
               },

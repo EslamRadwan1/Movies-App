@@ -60,12 +60,31 @@ export default function PersonDetails() {
                 content: (
                   <OverviewTab
                     overview={data.biography}
-                    department={data.known_for_department}
-                    birthday={data.birthday}
-                    deathday={data.deathday}
-                    gender={data.gender}
-                    place_of_birth={data.place_of_birth}
-                    popularity={data.popularity}
+                    overviewDetails={[
+                      {
+                        label: "Department",
+                        value: data.known_for_department || "N/A",
+                      },
+                      { label: "Birthday", value: data.birthday || "N/A" },
+                      { label: "Deathday", value: data.deathday },
+                      {
+                        label: "Gender",
+                        value:
+                          data.gender === 1
+                            ? "Female"
+                            : data.gender === 2
+                              ? "Male"
+                              : "Unknown",
+                      },
+                      {
+                        label: "Place of Birth",
+                        value: data.place_of_birth || "N/A",
+                      },
+                      {
+                        label: "Popularity",
+                        value: data.popularity.toFixed(1),
+                      },
+                    ]}
                   />
                 ),
               },

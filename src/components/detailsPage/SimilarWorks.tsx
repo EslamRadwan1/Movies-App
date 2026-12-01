@@ -20,6 +20,13 @@ export default function SimilarWorks({
       {/* Section Heading */}
       <Heading icon={icon} title={title} />
 
+      {/* If there are no similar works */}
+      {items.length === 0 && (
+        <p className="p-3 text-center text-muted-foreground text-sm">
+          No similar works found.
+        </p>
+      )}
+
       {/* Slider */}
       <Slider>
         {items.map((item) => (

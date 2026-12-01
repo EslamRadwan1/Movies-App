@@ -18,7 +18,7 @@ export default function Tabs({ tabs, watchMode, resetWatchMode }: TabsProps) {
       setActiveTab(1);
       resetWatchMode();
     }
-  }, [watchMode]);
+  }, [watchMode, resetWatchMode]);
 
   return (
     <section className="section-settings -mt-15">

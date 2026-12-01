@@ -13,7 +13,7 @@ export default function CopyLinkBtn() {
         setCopied(false);
       }, 1000);
     } catch (err) {
-      console.log("Faild Copy Link", err);
+      console.error("Failed to copy link", err);
     }
   };
   return (

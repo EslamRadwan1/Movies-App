@@ -157,7 +157,7 @@ export default function Hero({
               )}
             </div>
             {/* Genres */}
-            {genres && (
+            {genres && genres.length > 0 && (
               <div className="flex items-center flex-wrap gap-1 text-muted-foreground">
                 {genres.map((genre) => (
                   <p
@@ -189,8 +189,17 @@ export default function Hero({
                 onClick={handleWatchTrailerClick}
                 className="flex items-center gap-2 px-4 py-3 border border-accent rounded-full text-on-accent-container text-sm font-semibold bg-accent-container cursor-pointer transition-all duration-300 hover:bg-accent"
               >
-                <Play size={20} fill="currentColor" aria-hidden="true" />
-                Watch Trailer
+                {isPerson ? (
+                  <>
+                    <ImagePlay size={20} aria-hidden="true" />
+                    Show Gallery
+                  </>
+                ) : (
+                  <>
+                    <Play size={20} fill="currentColor" aria-hidden="true" />
+                    Watch Trailer
+                  </>
+                )}
               </button>
               <button
                 aria-label="Add to Watchlist"
@@ -198,6 +207,7 @@ export default function Hero({
               >
                 <Bookmark size={20} strokeWidth={2.5} />
               </button>
+              {/* Copy Link Button */}
               <CopyLinkBtn />
             </div>
           </div>
@@ -228,6 +238,7 @@ export default function Hero({
           >
             <Bookmark size={20} strokeWidth={2.5} />
           </button>
+          {/* Copy Link Button */}
           <CopyLinkBtn />
         </div>
       </div>
