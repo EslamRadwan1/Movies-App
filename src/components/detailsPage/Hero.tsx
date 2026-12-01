@@ -6,7 +6,6 @@ import {
   Mars,
   NonBinary,
   Play,
-  Share2,
   Star,
   TrendingUp,
   Tv,
@@ -14,6 +13,7 @@ import {
 } from "lucide-react";
 import noImg from "../../assets/no-img.webp";
 import { getRunTime } from "../../features/getRunTime";
+import CopyLinkBtn from "../buttons/CopyLinkBtn";
 
 type HeroProps = {
   backdropPath: string | null;
@@ -198,12 +198,7 @@ export default function Hero({
               >
                 <Bookmark size={20} strokeWidth={2.5} />
               </button>
-              <button
-                aria-label="Copy Link"
-                className="p-3 border border-accent rounded-full text-accent cursor-pointer transition-all duration-300 hover:bg-accent-container hover:text-on-accent-container"
-              >
-                <Share2 size={20} strokeWidth={2.5} />
-              </button>
+              <CopyLinkBtn />
             </div>
           </div>
         </div>
@@ -233,12 +228,7 @@ export default function Hero({
           >
             <Bookmark size={20} strokeWidth={2.5} />
           </button>
-          <button
-            aria-label="Copy Link"
-            className="p-3 border border-accent rounded-full text-accent cursor-pointer transition-all duration-300 hover:bg-accent-container hover:text-on-accent-container"
-          >
-            <Share2 size={20} strokeWidth={2.5} />
-          </button>
+          <CopyLinkBtn />
         </div>
       </div>
     </section>
