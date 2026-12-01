@@ -14,6 +14,11 @@ import ImagesTab from "../components/detailsPage/tabs/ImagesTab";
 import { getRunTime } from "../features/getRunTime";
 import { getFullDate } from "../features/getFullDate";
 import { getVotecount } from "../features/getVoteCount";
+import {
+  addToWatchlist,
+  removeFromWatchlist,
+} from "../features/watchlist/watchlistSlice";
+import { useAppDispatch, useAppSelector } from "../app/hooks";
 
 export default function MovieDetails() {
   const { movie_id } = useParams();
@@ -27,6 +32,15 @@ export default function MovieDetails() {
     data?.videos.results.find((t) => t.type === "Teaser");
 
   const [watchMode, setWatchMode] = useState(false);
+
+  const dispatch = useAppDispatch();
+  const watchlistItems = useAppSelector((state) => state.watchlist);
+  const isInWatchlist = watchlistItems.some((item) => item.id === movieId);
+
+  const handleOperationsWithWatchlist = () => {
+    if (isInWatchlist) dispatch(removeFromWatchlist(movieId));
+    else if (data) dispatch(addToWatchlist({ ...data, media_type: "movie" }));
+  };
 
   if (isLoading) return <SkeletonDetailsPage />;
 
@@ -46,6 +60,8 @@ export default function MovieDetails() {
             rate={data.vote_average}
             releaseDate={data.release_date}
             runtime={data.runtime}
+            isSaved={isInWatchlist}
+            onSaveClick={handleOperationsWithWatchlist}
             handleWatchTrailerClick={() => setWatchMode(true)}
           />
 

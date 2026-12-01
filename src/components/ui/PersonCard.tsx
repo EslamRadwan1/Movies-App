@@ -2,6 +2,7 @@ import { Eye, Heart, TrendingUp } from "lucide-react";
 import type { Person } from "../../types/person";
 import noImg from "../../assets/no-img.webp";
 import { useNavigate } from "react-router-dom";
+import { useAppSelector } from "../../app/hooks";
 
 type PersonCardProps = {
   item: Person;
@@ -12,6 +13,12 @@ export default function PersonCard({ item }: PersonCardProps) {
   const poster = item.profile_path
     ? `https://image.tmdb.org/t/p/h632${item.profile_path}`
     : noImg;
+
+  const watchlistItems = useAppSelector((state) => state.watchlist);
+  const isInWatchlist = watchlistItems.some(
+    (watchlistItem) => watchlistItem.id === item.id,
+  );
+
   return (
     <article
       onClick={() => navigate(`/person/popular/details/${item.id}`)}
@@ -54,7 +61,7 @@ export default function PersonCard({ item }: PersonCardProps) {
             <Heart
               size={12}
               fill="currentColor"
-              className="text-muted-foreground/70"
+              className={`${isInWatchlist ? "text-accent" : "text-muted-foreground/70"}`}
             />
 
             {/* watch icon */}

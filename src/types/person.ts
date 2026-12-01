@@ -21,18 +21,11 @@ export type Person = {
   }[];
 };
 
-export type PersonDetails = {
-  adult: boolean;
-  id: number;
-  name: string;
+export type PersonDetails = Person & {
   biography: string;
   birthday: string | null;
   deathday: string | null;
-  gender: number;
-  known_for_department: string;
   place_of_birth: string | null;
-  popularity: number;
-  profile_path: string | null;
   images: {
     profiles: Image[];
   };

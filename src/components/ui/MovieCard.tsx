@@ -3,6 +3,7 @@ import type { Movie } from "../../types/movie";
 import type { TvShow } from "../../types/tvShow";
 import noImg from "../../assets/no-img.webp";
 import { useNavigate } from "react-router-dom";
+import { useAppSelector } from "../../app/hooks";
 
 type MovieCardProps = {
   item: Movie | TvShow;
@@ -31,6 +32,11 @@ export default function MovieCard({ item, media_type }: MovieCardProps) {
 
   const typeForNavigate =
     (item.media_type || media_type) === "movie" ? "movies" : "tv-shows";
+
+  const watchlistItems = useAppSelector((state) => state.watchlist);
+  const isInWatchlist = watchlistItems.some(
+    (watchlistItem) => watchlistItem.id === item.id,
+  );
 
   return (
     <article
@@ -77,12 +83,12 @@ export default function MovieCard({ item, media_type }: MovieCardProps) {
           {/* year */}
           <p className="text-muted-foreground">{year}</p>
 
-          <div className="flex items-center gap-1 sm:gap-2">
+          <div className="flex items-center gap-1 sm:gap-2 ">
             {/* fav */}
             <Heart
               size={12}
               fill="currentColor"
-              className="text-muted-foreground/70"
+              className={`${isInWatchlist ? "text-accent" : "text-muted-foreground/70"}`}
             />
 
             {/* watch icon */}

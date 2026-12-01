@@ -1,5 +1,4 @@
 import {
-  Bookmark,
   CalendarDays,
   Clock,
   ImagePlay,
@@ -14,6 +13,7 @@ import {
 import noImg from "../../assets/no-img.webp";
 import { getRunTime } from "../../features/getRunTime";
 import CopyLinkBtn from "../buttons/CopyLinkBtn";
+import SaveBtn from "../buttons/SaveBtn";
 
 type HeroProps = {
   backdropPath: string | null;
@@ -29,6 +29,8 @@ type HeroProps = {
   popularity?: number;
   gender?: number;
   isPerson?: boolean;
+  isSaved?: boolean;
+  onSaveClick?: () => void;
   handleWatchTrailerClick: () => void;
 };
 
@@ -46,6 +48,8 @@ export default function Hero({
   popularity,
   gender,
   isPerson,
+  isSaved,
+  onSaveClick,
   handleWatchTrailerClick,
 }: HeroProps) {
   const backgroundImg = backdropPath
@@ -201,12 +205,8 @@ export default function Hero({
                   </>
                 )}
               </button>
-              <button
-                aria-label="Add to Watchlist"
-                className="flex items-center gap-2 p-3 border border-accent rounded-full text-accent cursor-pointer transition-all duration-300 hover:bg-accent-container hover:text-on-accent-container"
-              >
-                <Bookmark size={20} strokeWidth={2.5} />
-              </button>
+              {/* Save Button */}
+              <SaveBtn isSaved={isSaved} onClick={onSaveClick} />
               {/* Copy Link Button */}
               <CopyLinkBtn />
             </div>
@@ -232,12 +232,8 @@ export default function Hero({
               </>
             )}
           </button>
-          <button
-            aria-label="Add to Watchlist"
-            className="flex items-center gap-2 p-3 border border-accent rounded-full text-accent cursor-pointer transition-all duration-300 hover:bg-accent-container hover:text-on-accent-container"
-          >
-            <Bookmark size={20} strokeWidth={2.5} />
-          </button>
+          {/* Save Btn */}
+          <SaveBtn isSaved={isSaved} onClick={onSaveClick} />
           {/* Copy Link Button */}
           <CopyLinkBtn />
         </div>

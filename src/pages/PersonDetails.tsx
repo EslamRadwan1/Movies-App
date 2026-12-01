@@ -9,6 +9,11 @@ import OverviewTab from "../components/detailsPage/tabs/OverviewTab";
 import ImagesTab from "../components/detailsPage/tabs/ImagesTab";
 import SimilarWorks from "../components/detailsPage/SimilarWorks";
 import { Video } from "lucide-react";
+import { useAppDispatch, useAppSelector } from "../app/hooks";
+import {
+  addToWatchlist,
+  removeFromWatchlist,
+} from "../features/watchlist/watchlistSlice";
 
 export default function PersonDetails() {
   const { person_id } = useParams();
@@ -31,6 +36,14 @@ export default function PersonDetails() {
       ? uniqueCreditsCrew.slice(0, 20)
       : uniqueCreditsCast.slice(0, 20);
 
+  const dispatch = useAppDispatch();
+  const watchlistItems = useAppSelector((state) => state.watchlist);
+  const isInWatchlist = watchlistItems.some((item) => item.id === personId);
+  const handleOperationsWithWatchlist = () => {
+    if (isInWatchlist) dispatch(removeFromWatchlist(personId));
+    else if (data) dispatch(addToWatchlist({ ...data, media_type: "person" }));
+  };
+
   if (isLoading) return <SkeletonDetailsPage />;
 
   if (isError) return <NotFound />;
@@ -45,10 +58,12 @@ export default function PersonDetails() {
             posterPath={data.profile_path}
             title={data.name}
             overview={data.biography}
-            department={data.known_for_department}
+            department={data.known_for_department || "N/A"}
             popularity={data.popularity}
             gender={data.gender}
             isPerson
+            isSaved={isInWatchlist}
+            onSaveClick={handleOperationsWithWatchlist}
             handleWatchTrailerClick={() => setWatchMode(true)}
           />
 

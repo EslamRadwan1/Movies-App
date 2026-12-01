@@ -109,8 +109,8 @@ const othersList = [
     icon: <UsersRound size={16} />,
   },
   {
-    name: "Favorites",
-    path: "/wishlist",
+    name: "Watchlist",
+    path: "/watchlist",
     icon: <Heart size={16} />,
   },
 ];
@@ -130,6 +130,7 @@ export default function Navbar() {
   const handleSideMenuClose = () => setIsSideMenuOpen(false);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     handleSideMenuClose();
   }, [pathname]);
 

@@ -14,6 +14,11 @@ import { Tv } from "lucide-react";
 import ImagesTab from "../components/detailsPage/tabs/ImagesTab";
 import { getFullDate } from "../features/getFullDate";
 import { getVotecount } from "../features/getVoteCount";
+import { useAppDispatch, useAppSelector } from "../app/hooks";
+import {
+  addToWatchlist,
+  removeFromWatchlist,
+} from "../features/watchlist/watchlistSlice";
 
 export default function TvShowDetails() {
   const { series_id } = useParams();
@@ -31,8 +36,16 @@ export default function TvShowDetails() {
   const trailer =
     data?.videos.results.find((t) => t.type === "Trailer") ||
     data?.videos.results.find((t) => t.type === "Teaser");
-
   const [watchMode, setWatchMode] = useState(false);
+
+  const dispatch = useAppDispatch();
+  const watchlistItems = useAppSelector((state) => state.watchlist);
+  const isInWatchlist = watchlistItems.some((item) => item.id === seriesId);
+
+  const handleOperationsWithWatchlist = () => {
+    if (isInWatchlist) dispatch(removeFromWatchlist(seriesId));
+    else if (data) dispatch(addToWatchlist({ ...data, media_type: "tv" }));
+  };
 
   if (isLoading) return <SkeletonDetailsPage />;
 
@@ -52,6 +65,8 @@ export default function TvShowDetails() {
             rate={data.vote_average}
             releaseDate={data.first_air_date}
             seasons={data.number_of_seasons}
+            isSaved={isInWatchlist}
+            onSaveClick={handleOperationsWithWatchlist}
             handleWatchTrailerClick={() => setWatchMode(true)}
           />
 

@@ -27,16 +27,16 @@ export default function OverviewTab({
       <table className="flex-1">
         <tbody>
           {overviewDetails.map((detail, index) => (
-            <>
+            <tr key={detail.label + index}>
               {detail.value && (
-                <tr key={detail.label + index}>
+                <>
                   <td className="pb-6 pr-14 text-muted-foreground/60">
                     {detail.label}
                   </td>
                   <td className="pb-6 text-muted-foreground">{detail.value}</td>
-                </tr>
+                </>
               )}
-            </>
+            </tr>
           ))}
         </tbody>
       </table>
