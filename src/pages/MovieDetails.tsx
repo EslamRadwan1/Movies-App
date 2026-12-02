@@ -40,8 +40,23 @@ export default function MovieDetails() {
 
   const handleOperationsWithWatchlist = () => {
     if (isInWatchlist && data)
-      dispatch(removeFromWatchlist({ ...data, media_type: "movie" }));
-    else if (data) dispatch(addToWatchlist({ ...data, media_type: "movie" }));
+      dispatch(
+        removeFromWatchlist({
+          id: data.id,
+          media_type: "movie",
+        }),
+      );
+    else if (data)
+      dispatch(
+        addToWatchlist({
+          id: data.id,
+          media_type: "movie",
+          title: data.title,
+          poster_path: data.poster_path,
+          release_date: data.release_date,
+          vote_average: data.vote_average,
+        }),
+      );
   };
 
   useEffect(() => {

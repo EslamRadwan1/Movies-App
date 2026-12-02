@@ -42,8 +42,22 @@ export default function PersonDetails() {
   const isInWatchlist = watchlistItems.some((item) => item.id === personId);
   const handleOperationsWithWatchlist = () => {
     if (isInWatchlist && data)
-      dispatch(removeFromWatchlist({ ...data, media_type: "person" }));
-    else if (data) dispatch(addToWatchlist({ ...data, media_type: "person" }));
+      dispatch(
+        removeFromWatchlist({
+          id: data.id,
+          media_type: "person",
+        }),
+      );
+    else if (data)
+      dispatch(
+        addToWatchlist({
+          id: data.id,
+          media_type: "person",
+          name: data.name,
+          profile_path: data.profile_path,
+          popularity: data.popularity,
+        }),
+      );
   };
 
   useEffect(() => {

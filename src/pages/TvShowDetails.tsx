@@ -45,8 +45,23 @@ export default function TvShowDetails() {
 
   const handleOperationsWithWatchlist = () => {
     if (isInWatchlist && data)
-      dispatch(removeFromWatchlist({ ...data, media_type: "tv" }));
-    else if (data) dispatch(addToWatchlist({ ...data, media_type: "tv" }));
+      dispatch(
+        removeFromWatchlist({
+          id: data.id,
+          media_type: "tv",
+        }),
+      );
+    else if (data)
+      dispatch(
+        addToWatchlist({
+          id: data.id,
+          media_type: "tv",
+          name: data.name,
+          poster_path: data.poster_path,
+          first_air_date: data.first_air_date,
+          vote_average: data.vote_average,
+        }),
+      );
   };
 
   useEffect(() => {
