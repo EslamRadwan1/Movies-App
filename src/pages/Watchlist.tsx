@@ -5,7 +5,11 @@ import GridPageCards from "../components/ui/GridPageCards";
 import { useAppSelector } from "../app/hooks";
 import MovieCard from "../components/ui/MovieCard";
 import PersonCard from "../components/ui/PersonCard";
-import EmptyWatchlist from "../components/ui/EmptyWatchlist";
+import EmptyContent from "../components/ui/EmptyContent";
+import img from "../assets/emptywatchlist.svg";
+import type { Movie } from "../types/movie";
+import type { TvShow } from "../types/tvShow";
+import type { Person } from "../types/person";
 
 export default function Watchlist() {
   const watchlistItems = useAppSelector((state) => state.watchlist);
@@ -20,7 +24,7 @@ export default function Watchlist() {
       {/* Content */}
       {watchlistItems.length > 0 ? (
         <GridPageCards>
-          {watchlistItems.map((item) => {
+          {watchlistItems.map((item: Movie | TvShow | Person) => {
             if (item.media_type === "movie" || item.media_type === "tv") {
               return (
                 <MovieCard
@@ -36,7 +40,10 @@ export default function Watchlist() {
           })}
         </GridPageCards>
       ) : (
-        <EmptyWatchlist />
+        <EmptyContent
+          imgPath={img}
+          description="Your watchlist is empty. Add movies, TV shows, and people to your watchlist to keep track of what you want to watch or follow."
+        />
       )}
     </section>
   );

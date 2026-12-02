@@ -3,13 +3,14 @@ import { useAppDispatch, useAppSelector } from "../app/hooks";
 import Breadcrumb from "../components/ui/Breadcrumb";
 import Heading from "../components/ui/Heading";
 import GridPageCards from "../components/ui/GridPageCards";
-import EmptyHistory from "../components/ui/EmptyHistory";
 import MovieCard from "../components/ui/MovieCard";
 import PersonCard from "../components/ui/PersonCard";
 import type { Movie } from "../types/movie";
 import type { TvShow } from "../types/tvShow";
 import type { Person } from "../types/person";
 import { clearHistory } from "../features/history/historySlice";
+import EmptyContent from "../components/ui/EmptyContent";
+import img from "../assets/emptyhistory.svg";
 
 export default function History() {
   const histroyItems = useAppSelector((state) => state.history);
@@ -62,7 +63,10 @@ export default function History() {
           </GridPageCards>
         </>
       ) : (
-        <EmptyHistory />
+        <EmptyContent
+          imgPath={img}
+          description="Your viewing history is empty. Movies, TV shows, and people you visit will appear here so you can easily find them again."
+        />
       )}
     </section>
   );

@@ -136,11 +136,11 @@ export default function Hero({
               {(gender || gender === 0) && (
                 <div aria-label="Gender" className="flex gap-2 pr-2 sm:pr-4">
                   {gender === 1 ? (
-                    <Venus size={16} aria-hidden="true" />
+                    <Venus size={16} aria-hidden="true" className="text-pink-400" />
                   ) : gender === 2 ? (
-                    <Mars size={16} aria-hidden="true" />
+                    <Mars size={16} aria-hidden="true" className="text-sky-400" />
                   ) : (
-                    <NonBinary size={16} aria-hidden="true" />
+                    <NonBinary size={16} aria-hidden="true" className="text-green-500" />
                   )}
                   <span>{genderName}</span>
                 </div>
