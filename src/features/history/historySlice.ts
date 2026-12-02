@@ -3,6 +3,7 @@ import type { HistoryItems } from "../../types/history";
 import { toLocalStorage } from "../toLocalStorage";
 
 const historyKey = "CMA-history";
+const ONE_MONTH = 30 * 24 * 60 * 60 * 1000;
 
 const historySlice = createSlice({
   name: "history",
@@ -10,15 +11,16 @@ const historySlice = createSlice({
   reducers: {
     addToHistory: (state, action: PayloadAction<HistoryItems>) => {
       const item = action.payload;
-      const alreadyExists = state.some(
+      const existingIndex = state.findIndex(
         (existingItem) =>
           existingItem.id === item.id &&
           existingItem.media_type === item.media_type,
       );
-      if (!alreadyExists) {
-        state.unshift(item);
-        toLocalStorage(historyKey, state);
+      if (existingIndex !== -1) {
+        state.splice(existingIndex, 1);
       }
+      state.unshift(item);
+      toLocalStorage(historyKey, state);
     },
     removeFromHistory: (state, action: PayloadAction<HistoryItems>) => {
       const item = action.payload;
@@ -32,14 +34,28 @@ const historySlice = createSlice({
         toLocalStorage(historyKey, state);
       }
     },
+    clearHistory: () => {
+      toLocalStorage(historyKey, []);
+      return [];
+    },
   },
 });
 
 function getInitialHistory(): HistoryItems[] {
   const storedHistory = localStorage.getItem(historyKey);
-  if (storedHistory) return JSON.parse(storedHistory);
+  if (storedHistory) {
+    const parsed: HistoryItems[] = JSON.parse(storedHistory);
+    const cleanedHistory = cleanExpiredHistory(parsed);
+    toLocalStorage(historyKey, cleanedHistory);
+    return cleanedHistory;
+  }
   return [];
 }
 
-export const { addToHistory, removeFromHistory } = historySlice.actions;
+function cleanExpiredHistory(state: HistoryItems[]) {
+  const now = Date.now();
+  return state.filter((item) => now - item.visitedAt < ONE_MONTH);
+}
+
+export const { addToHistory, removeFromHistory, clearHistory } = historySlice.actions;
 export default historySlice.reducer;

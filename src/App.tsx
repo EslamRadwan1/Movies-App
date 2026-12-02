@@ -11,6 +11,7 @@ import TvShowsWrapper from "./pages/TvShowsWrapper";
 import TvShowDetailsWrapper from "./pages/TvShowDetailsWrapper";
 import PersonDetails from "./pages/PersonDetails";
 import Watchlist from "./pages/Watchlist";
+import History from "./pages/History";
 
 function App() {
   return (
@@ -34,6 +35,7 @@ function App() {
 
         <Route path="trending" element={<Trending />} />
         <Route path="watchlist" element={<Watchlist />} />
+        <Route path="history" element={<History />} />
 
         <Route path="*" element={<NotFound />} />
       </Route>
