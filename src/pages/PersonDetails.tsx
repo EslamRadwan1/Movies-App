@@ -22,10 +22,14 @@ export default function PersonDetails() {
   const { data, isLoading, isError } = useGetPersonByIdQuery(personId);
   const [watchMode, setWatchMode] = useState(false);
 
+  const knownFor = data?.combined_credits.cast
+    // filter Talk Shows
+    .filter((item) => !item.genre_ids?.includes(10767))
+    // Sort Based on Popularity
+    .sort((a, b) => b.popularity - a.popularity);
+
   const uniqueCreditsCast = Array.from(
-    new Map(
-      data?.combined_credits.cast.map((item) => [item.id, item]),
-    ).values(),
+    new Map(knownFor?.map((item) => [item.id, item])).values(),
   );
   const uniqueCreditsCrew = Array.from(
     new Map(
