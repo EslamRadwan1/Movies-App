@@ -3,6 +3,7 @@ import { Outlet, useLocation } from "react-router-dom";
 import Navbar from "../components/navbar/Navbar";
 import NavigationLoader from "../components/loaders/NavigationLoader";
 import hideAppLoader from "../utils/hideAppLoader";
+import Footer from "../components/footer/Footer";
 
 export default function PageLayout() {
   const { pathname } = useLocation();
@@ -45,6 +46,12 @@ export default function PageLayout() {
       <main className="">
         <Outlet />
       </main>
+
+      <footer
+        className={`border-t border-border-strong bg-surface-highest ${pathname === "/" ? "mt-50" : "mt-15"}`}
+      >
+        <Footer />
+      </footer>
     </>
   );
 }
