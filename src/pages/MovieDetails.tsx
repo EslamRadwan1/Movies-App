@@ -74,6 +74,8 @@ export default function MovieDetails() {
       );
   }, [movieId, data, dispatch]);
 
+  console.log(data)
+
   if (isLoading) return <SkeletonDetailsPage />;
 
   if (isError) return <NotFound />;
@@ -136,7 +138,7 @@ export default function MovieDetails() {
               { title: "Trailer", content: <TrailerTab trailer={trailer} /> },
               {
                 title: "Cast",
-                content: <CastTab cast={data.credits.cast.slice(0, 15)} />,
+                content: <CastTab cast={data.credits.cast} />,
               },
               {
                 title: "Gallery",

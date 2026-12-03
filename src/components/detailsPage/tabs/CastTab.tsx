@@ -1,6 +1,8 @@
 import type { Person } from "../../../types/person";
 import noImg from "../../../assets/no-img.webp";
 import { useNavigate } from "react-router-dom";
+import useOpen from "../../../hooks/useOpen";
+import { ChevronDown, ChevronUp } from "lucide-react";
 
 type CastTabProps = {
   cast: Person[];
@@ -8,6 +10,7 @@ type CastTabProps = {
 
 export default function CastTab({ cast }: CastTabProps) {
   const navigate = useNavigate();
+  const { isOpen, handleClick } = useOpen();
 
   if (!cast || cast.length === 0)
     return (
@@ -16,9 +19,11 @@ export default function CastTab({ cast }: CastTabProps) {
       </p>
     );
 
+  const showCast = isOpen ? cast : cast.slice(0, 15);
+
   return (
     <article className="grid grid-cols-3 sm:grid-cols-6 lg:grid-cols-8 xl:grid-cols-10 gap-4">
-      {cast.map((actor) => (
+      {showCast.map((actor) => (
         <div
           key={actor.id}
           onClick={() => navigate(`/person/popular/details/${actor.id}`)}
@@ -45,19 +50,38 @@ export default function CastTab({ cast }: CastTabProps) {
               title={
                 actor.character ||
                 (actor.roles
-                  ? actor.roles[0].character || "Unknown"
+                  ? (actor.roles[0].character ?? "Unknown")
                   : "Unknown")
               }
               className="text-[11px] text-muted-foreground line-clamp-1"
             >
               {actor.character ||
                 (actor.roles
-                  ? actor.roles[0].character || "Unknown"
+                  ? (actor.roles[0].character ?? "Unknown")
                   : "Unknown")}
             </span>
           </div>
         </div>
       ))}
+
+      {cast.length > 15 && (
+        <button
+          onClick={handleClick}
+          className="col-span-full flex items-center gap-1 w-fit mx-auto mt-1 px-4 py-3 text-muted-foreground cursor-pointer transition-all duration-200 hover:text-foreground"
+        >
+          {isOpen ? (
+            <>
+              Show Less
+              <ChevronUp size={20} />
+            </>
+          ) : (
+            <>
+              Show All Cast
+              <ChevronDown size={20} />
+            </>
+          )}
+        </button>
+      )}
     </article>
   );
 }

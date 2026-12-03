@@ -148,9 +148,7 @@ export default function TvShowDetails() {
               },
               {
                 title: "Cast",
-                content: (
-                  <CastTab cast={data.aggregate_credits.cast.slice(0, 15)} />
-                ),
+                content: <CastTab cast={data.aggregate_credits.cast} />,
               },
               {
                 title: "Gallery",
