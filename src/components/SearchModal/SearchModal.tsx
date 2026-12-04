@@ -1,7 +1,7 @@
 import { ChevronRight, Search } from "lucide-react";
 import useSearch from "../../hooks/useSearch";
 import Backdrop from "../ui/Backdrop";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useSearchMultiQuery } from "../../services/tmdbAPI";
 import useDebounce from "../../hooks/useDebounce";
 import { useAppDispatch } from "../../app/hooks";
@@ -15,6 +15,7 @@ import SkeletonSearchCard from "../loaders/SkeletonSearchCard";
 export default function SearchModal() {
   const { pathname } = useLocation();
   const navigate = useNavigate();
+  const inputRef = useRef<HTMLInputElement | null>(null);
   const { isSearchOpen, closeSearch } = useSearch();
   const dispatch = useAppDispatch();
   const [searchQuery, setSearchQuery] = useState("");
@@ -41,6 +42,10 @@ export default function SearchModal() {
     closeSearch();
     navigate(`/search/${encodeURIComponent(searchQuery.trim())}`);
   };
+  const handleRecentItemClick = (item: string) => {
+    setSearchQuery(item);
+    inputRef.current?.focus();
+  };
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -63,6 +68,7 @@ export default function SearchModal() {
           {/* Input */}
           <input
             type="search"
+            ref={inputRef}
             value={searchQuery}
             autoFocus
             onChange={(e) => setSearchQuery(e.target.value)}
@@ -97,7 +103,7 @@ export default function SearchModal() {
           {/* Recent History */}
           {searchQuery.trim().length < 1 ? (
             <RecentSearch
-              onItemClick={(item: string) => setSearchQuery(item)}
+              onItemClick={(item: string) => handleRecentItemClick(item)}
             />
           ) : (
             <>

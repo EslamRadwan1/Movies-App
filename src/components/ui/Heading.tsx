@@ -13,7 +13,7 @@ export default function Heading({
 }: HeadingProps) {
   return (
     <div className="flex items-center justify-between mb-5">
-      <div title={title} className="flex items-center gap-3 shrink-0 w-full">
+      <div title={title} className="flex items-center gap-3 shrink-0 flex-1">
         {/* icon */}
         {icon}
         {/* title */}
