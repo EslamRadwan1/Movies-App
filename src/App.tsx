@@ -9,10 +9,10 @@ import People from "./pages/People";
 import NotFound from "./pages/NotFound";
 import TvShowsWrapper from "./pages/TvShowsWrapper";
 import TvShowDetailsWrapper from "./pages/TvShowDetailsWrapper";
-import PersonDetails from "./pages/PersonDetails";
 import Watchlist from "./pages/Watchlist";
 import History from "./pages/History";
 import SearchPageWrapper from "./pages/SearchPageWrapper";
+import PersonDetailsWrapper from "./pages/PersonDetailsWrapper";
 
 function App() {
   return (
@@ -31,7 +31,7 @@ function App() {
         </Route>
         <Route path="person/popular">
           <Route index element={<People />} />
-          <Route path="details/:person_id" element={<PersonDetails />} />
+          <Route path="details/:person_id" element={<PersonDetailsWrapper />} />
         </Route>
 
         <Route path="trending" element={<Trending />} />
