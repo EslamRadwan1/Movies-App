@@ -1,7 +1,7 @@
 import { Eye, Heart, TrendingUp } from "lucide-react";
 import type { Person } from "../../types/person";
 import noImg from "../../assets/no-img.webp";
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { useAppSelector } from "../../app/hooks";
 
 type PersonCardProps = {
@@ -9,7 +9,6 @@ type PersonCardProps = {
 };
 
 export default function PersonCard({ item }: PersonCardProps) {
-  const navigate = useNavigate();
   const poster = item.profile_path
     ? `https://image.tmdb.org/t/p/h632${item.profile_path}`
     : noImg;
@@ -26,8 +25,8 @@ export default function PersonCard({ item }: PersonCardProps) {
   );
 
   return (
-    <article
-      onClick={() => navigate(`/person/popular/details/${item.id}`)}
+    <Link
+      to={`/person/popular/details/${item.id}`}
       className="group rounded-lg overflow-hidden cursor-pointer hover:drop-shadow-lg select-none"
     >
       {/* Poster */}
@@ -79,6 +78,6 @@ export default function PersonCard({ item }: PersonCardProps) {
           </div>
         </div>
       </div>
-    </article>
+    </Link>
   );
 }
