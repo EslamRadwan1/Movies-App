@@ -17,9 +17,9 @@ export default function Breadcrumb() {
         </div>
       ))}
 
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-2 w-full overflow-hidden">
         <ChevronRight size={16} />
-        <span className="text-muted-foreground/80 font-semibold">
+        <span className="text-muted-foreground/80 font-semibold overflow-hidden text-ellipsis">
           {currentPath.split("_").join(" ")}
         </span>
       </div>

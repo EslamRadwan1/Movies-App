@@ -40,7 +40,10 @@ export default function SearchPage() {
           {/* Breadcrumb */}
           <Breadcrumb />
           {/* Page Heading */}
-          <Heading icon={<Search />} title={`Results for "${searchFor}"`} />
+          <Heading
+            icon={<Search size={20} className="shrink-0" />}
+            title={`Results for "${searchFor}"`}
+          />
           {/* Content */}
           <GridPageCards>
             {data?.results.map((item) => {

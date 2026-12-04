@@ -13,11 +13,13 @@ export default function Heading({
 }: HeadingProps) {
   return (
     <div className="flex items-center justify-between mb-5">
-      <div className="flex items-center gap-3 shrink-0">
+      <div title={title} className="flex items-center gap-3 shrink-0 w-full">
         {/* icon */}
         {icon}
         {/* title */}
-        <h2 className="text-xl font-bold mt-1 capitalize">{title}</h2>
+        <h2 className="text-xl font-bold mt-1 capitalize line-clamp-1">
+          {title}
+        </h2>
       </div>
       {/* Btn */}
       {withViewBtn && (
