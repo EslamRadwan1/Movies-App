@@ -1,4 +1,4 @@
-export default function SkeletonSmallCard() {
+export default function SkeletonEpisodeCard() {
   return (
     <div className="flex gap-1 p-2 border-b border-border">
       {/* Poster */}

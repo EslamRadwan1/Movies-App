@@ -3,8 +3,8 @@ import Select from "../../ui/Select";
 import type { Season } from "../../../types/tvShow";
 import { useGetTvShowEpisodesBySeasonQuery } from "../../../services/tmdbAPI";
 import { useParams } from "react-router-dom";
-import SmallCard from "../../ui/SmallCard";
-import SkeletonSmallCard from "../../loaders/SkeletonSmallCard";
+import EpisodeCard from "../../cards/EpisodeCard";
+import SkeletonEpisodeCard from "../../loaders/SkeletonEpisodeCard";
 
 type EpisodesTabProps = {
   seasons: Season[];
@@ -45,13 +45,13 @@ export default function EpisodesTab({ seasons }: EpisodesTabProps) {
       >
         {isLoading ? (
           <div>
-            <SkeletonSmallCard />
-            <SkeletonSmallCard />
-            <SkeletonSmallCard />
+            <SkeletonEpisodeCard />
+            <SkeletonEpisodeCard />
+            <SkeletonEpisodeCard />
           </div>
         ) : (
           data?.episodes.map((episode) => (
-            <SmallCard
+            <EpisodeCard
               key={episode.id}
               posterPath={episode.still_path}
               title={episode.name}

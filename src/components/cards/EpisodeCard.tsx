@@ -2,7 +2,7 @@ import { CirclePlay, Clock, Star } from "lucide-react";
 import noImg from "../../assets/no-img.webp";
 import { getRunTime } from "../../features/getRunTime";
 
-type SmallCardProps = {
+type EpisodeCardProps = {
   posterPath: string;
   title: string;
   overview: string;
@@ -10,13 +10,13 @@ type SmallCardProps = {
   runtime: number;
 };
 
-export default function SmallCard({
+export default function EpisodeCard({
   posterPath,
   title,
   overview,
   rate,
   runtime,
-}: SmallCardProps) {
+}: EpisodeCardProps) {
   const posterImg = posterPath
     ? `https://image.tmdb.org/t/p/w300${posterPath}`
     : noImg;
