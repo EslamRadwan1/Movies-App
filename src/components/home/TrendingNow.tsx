@@ -3,7 +3,7 @@ import { useGetTrendingAllQuery } from "../../services/tmdbAPI";
 import Slider from "../ui/Slider";
 import Heading from "../ui/Heading";
 import { useNavigate } from "react-router-dom";
-import MovieCard from "../ui/MovieCard";
+import MovieCard from "../cards/MovieCard";
 import SkeletonSlider from "../loaders/SkeletonSlider";
 import { useEffect, useState } from "react";
 import SliderNotFound from "../ui/SliderNotFound";

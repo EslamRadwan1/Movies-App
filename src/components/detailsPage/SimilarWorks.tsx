@@ -1,7 +1,7 @@
 import Heading from "../ui/Heading";
 import Slider from "../ui/Slider";
 import type { Movie } from "../../types/movie";
-import MovieCard from "../ui/MovieCard";
+import MovieCard from "../cards/MovieCard";
 import type { TvShow } from "../../types/tvShow";
 
 type SimilarWorksProps = {

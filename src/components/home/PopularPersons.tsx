@@ -3,7 +3,7 @@ import Heading from "../ui/Heading";
 import { useNavigate } from "react-router-dom";
 import { useGetPopularPersonsQuery } from "../../services/tmdbAPI";
 import Slider from "../ui/Slider";
-import PersonCard from "../ui/PersonCard";
+import PersonCard from "../cards/PersonCard";
 import SkeletonSlider from "../loaders/SkeletonSlider";
 import SliderNotFound from "../ui/SliderNotFound";
 import { useEffect, useState } from "react";

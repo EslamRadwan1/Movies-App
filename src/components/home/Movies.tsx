@@ -3,7 +3,7 @@ import Heading from "../ui/Heading";
 import { useNavigate } from "react-router-dom";
 import { useGetMoviesQuery } from "../../services/tmdbAPI";
 import Slider from "../ui/Slider";
-import MovieCard from "../ui/MovieCard";
+import MovieCard from "../cards/MovieCard";
 import type { TypesOfMovies } from "../../types/movie";
 import SkeletonSlider from "../loaders/SkeletonSlider";
 import { useEffect, useState } from "react";

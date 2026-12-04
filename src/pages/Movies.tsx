@@ -4,7 +4,7 @@ import type { TypesOfMovies } from "../types/movie";
 import { CalendarDays, Clapperboard, Play, Star } from "lucide-react";
 import Heading from "../components/ui/Heading";
 import GridPageCards from "../components/ui/GridPageCards";
-import MovieCard from "../components/ui/MovieCard";
+import MovieCard from "../components/cards/MovieCard";
 import Breadcrumb from "../components/ui/Breadcrumb";
 import Pagination from "../components/ui/Pagination";
 import { useEffect, useLayoutEffect } from "react";

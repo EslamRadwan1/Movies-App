@@ -3,7 +3,7 @@ import Heading from "../ui/Heading";
 import { useNavigate } from "react-router-dom";
 import { useGetTvShowsQuery } from "../../services/tmdbAPI";
 import Slider from "../ui/Slider";
-import MovieCard from "../ui/MovieCard";
+import MovieCard from "../cards/MovieCard";
 import SkeletonSlider from "../loaders/SkeletonSlider";
 import SliderNotFound from "../ui/SliderNotFound";
 import { useEffect, useState } from "react";

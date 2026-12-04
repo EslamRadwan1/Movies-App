@@ -6,7 +6,7 @@ import { UsersRound } from "lucide-react";
 import Heading from "../components/ui/Heading";
 import { useEffect, useLayoutEffect } from "react";
 import GridPageCards from "../components/ui/GridPageCards";
-import PersonCard from "../components/ui/PersonCard";
+import PersonCard from "../components/cards/PersonCard";
 import Pagination from "../components/ui/Pagination";
 import SkeletonPage from "../components/loaders/SkeletonPage";
 import NotFound from "./NotFound";

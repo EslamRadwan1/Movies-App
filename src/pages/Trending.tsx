@@ -4,7 +4,7 @@ import usePagination from "../hooks/usePagination";
 import Heading from "../components/ui/Heading";
 import { useGetTrendingAllQuery } from "../services/tmdbAPI";
 import GridPageCards from "../components/ui/GridPageCards";
-import MovieCard from "../components/ui/MovieCard";
+import MovieCard from "../components/cards/MovieCard";
 import { useEffect, useLayoutEffect } from "react";
 import { useLocation } from "react-router-dom";
 import Pagination from "../components/ui/Pagination";

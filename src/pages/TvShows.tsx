@@ -7,7 +7,7 @@ import { useGetTvShowsQuery } from "../services/tmdbAPI";
 import { CirclePlay, Clapperboard, Star, Tv } from "lucide-react";
 import { useEffect, useLayoutEffect } from "react";
 import GridPageCards from "../components/ui/GridPageCards";
-import MovieCard from "../components/ui/MovieCard";
+import MovieCard from "../components/cards/MovieCard";
 import Pagination from "../components/ui/Pagination";
 import SkeletonPage from "../components/loaders/SkeletonPage";
 import NotFound from "./NotFound";
