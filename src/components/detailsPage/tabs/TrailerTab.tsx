@@ -23,6 +23,7 @@ export default function TrailerTab({ trailer }: TrailerTabProps) {
           className="aspect-video"
           src={trailerPath}
           title="YouTube video player"
+          referrerPolicy="strict-origin-when-cross-origin"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
           allowFullScreen
         />

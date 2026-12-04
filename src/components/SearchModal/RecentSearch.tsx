@@ -17,7 +17,8 @@ export default function RecentSearch({ onItemClick }: RecentSearchProps) {
       {searchHistoryItems.length > 0 ? (
         <>
           <h4 className="flex items-center gap-2 pt-6 pb-4 px-6 text-xl font-bold">
-            Recent
+            <RotateCcwClock />
+            Recent Search
           </h4>
           <ul>
             {searchHistoryItems.map((item, index) => (
