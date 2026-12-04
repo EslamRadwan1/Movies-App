@@ -9,7 +9,8 @@ import MovieCard from "../components/cards/MovieCard";
 import PersonCard from "../components/cards/PersonCard";
 import SkeletonPage from "../components/loaders/SkeletonPage";
 import NotFound from "./NotFound";
-import NoResults from "../components/SearchModal/NoResults";
+import emptyResult from "../assets/emptysearch.svg";
+import EmptyContent from "../components/ui/EmptyContent";
 
 export default function SearchPage() {
   const {
@@ -75,7 +76,10 @@ export default function SearchPage() {
           />
         </>
       ) : (
-        <NoResults message={`No results found for "${theQuery}"`} />
+        <EmptyContent
+          imgPath={emptyResult}
+          description={`No results found for "${theQuery}"`}
+        />
       )}
     </section>
   );
