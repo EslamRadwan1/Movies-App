@@ -1,5 +1,4 @@
 import { useParams } from "react-router-dom";
-import Breadcrumb from "../components/ui/Breadcrumb";
 import Pagination from "../components/ui/Pagination";
 import usePagination from "../hooks/usePagination";
 import Heading from "../components/ui/Heading";
@@ -37,8 +36,6 @@ export default function SearchPage() {
     <section className="page-settings">
       {data?.results.length ? (
         <>
-          {/* Breadcrumb */}
-          <Breadcrumb />
           {/* Page Heading */}
           <Heading
             icon={<Search size={20} className="shrink-0" />}

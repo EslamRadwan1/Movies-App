@@ -1,6 +1,6 @@
 import type { Person } from "../../../types/person";
 import noImg from "../../../assets/no-img.webp";
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import useOpen from "../../../hooks/useOpen";
 import { ChevronDown, ChevronUp } from "lucide-react";
 
@@ -9,7 +9,6 @@ type CastTabProps = {
 };
 
 export default function CastTab({ cast }: CastTabProps) {
-  const navigate = useNavigate();
   const { isOpen, handleClick } = useOpen();
 
   if (!cast || cast.length === 0)
@@ -24,9 +23,9 @@ export default function CastTab({ cast }: CastTabProps) {
   return (
     <article className="grid grid-cols-3 sm:grid-cols-6 lg:grid-cols-8 xl:grid-cols-10 gap-4">
       {showCast.map((actor) => (
-        <div
+        <Link
           key={actor.id}
-          onClick={() => navigate(`/person/popular/details/${actor.id}`)}
+          to={`/person/popular/details/${actor.id}`}
           className="group cursor-pointer"
         >
           {/* Actor Image */}
@@ -50,18 +49,18 @@ export default function CastTab({ cast }: CastTabProps) {
               title={
                 actor.character ||
                 (actor.roles
-                  ? (actor.roles[0].character || "Unknown")
+                  ? actor.roles[0].character || "Unknown"
                   : "Unknown")
               }
               className="text-[11px] text-muted-foreground line-clamp-1"
             >
               {actor.character ||
                 (actor.roles
-                  ? (actor.roles[0].character || "Unknown")
+                  ? actor.roles[0].character || "Unknown"
                   : "Unknown")}
             </span>
           </div>
-        </div>
+        </Link>
       ))}
 
       {cast.length > 15 && (

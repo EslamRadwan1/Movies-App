@@ -25,13 +25,13 @@ export default function Tabs({ tabs, watchMode, resetWatchMode }: TabsProps) {
       {/* Tabs Title */}
       <div className="sticky top-20 z-2 flex items-center border-b border-border-strong bg-background select-none overflow-x-auto scrollbar-none">
         {tabs.map(({ title }, index) => (
-          <span
+          <button
             key={title + index}
             onClick={() => setActiveTab(index)}
             className={`p-4 text-sm font-medium capitalize cursor-pointer relative after:absolute after:bottom-0 after:left-0 after:h-0.5 after:bg-accent after-content-[''] after:transition-all after:duration-300 hover:text-accent ${activeTab === index ? "text-accent after:w-full" : "text-muted-foreground after:w-0"}`}
           >
             {title || `Tab ${index + 1}`}
-          </span>
+          </button>
         ))}
       </div>
 

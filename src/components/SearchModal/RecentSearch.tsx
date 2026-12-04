@@ -1,4 +1,4 @@
-import { X } from "lucide-react";
+import { RotateCcwClock, X } from "lucide-react";
 import { useAppDispatch, useAppSelector } from "../../app/hooks";
 import NoResults from "./NoResults";
 import { removeFromSearchHistory } from "../../features/SearchHistory/SearchHistorySlice";
@@ -16,7 +16,9 @@ export default function RecentSearch({ onItemClick }: RecentSearchProps) {
     <div>
       {searchHistoryItems.length > 0 ? (
         <>
-          <h4 className="pt-6 pb-4 px-6 text-2xl font-bold">Recent</h4>
+          <h4 className="flex items-center gap-2 pt-6 pb-4 px-6 text-xl font-bold">
+            Recent
+          </h4>
           <ul>
             {searchHistoryItems.map((item, index) => (
               <li
@@ -26,8 +28,9 @@ export default function RecentSearch({ onItemClick }: RecentSearchProps) {
                 <button
                   type="button"
                   onClick={() => onItemClick(item)}
-                  className="flex-1 px-6 py-4 text-left overflow-hidden text-ellipsis cursor-pointer"
+                  className="flex-1 flex items-center gap-3 px-6 py-4 text-muted-foreground text-left overflow-hidden text-ellipsis cursor-pointer"
                 >
+                  <RotateCcwClock size={20} />
                   {item}
                 </button>
                 <button
