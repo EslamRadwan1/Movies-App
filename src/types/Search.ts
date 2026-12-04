@@ -9,7 +9,4 @@ export type SearchResponse = Response & {
   results: Search[];
 };
 
-export type SearchParams = {
-  query: string;
-  page?: number;
-};
+
