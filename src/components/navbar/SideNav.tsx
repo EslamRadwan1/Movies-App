@@ -19,7 +19,7 @@ export default function SideNav({
   return (
     <aside>
       <div
-        className={`fixed top-0 inset-0 h-dvh w-70 z-50 bg-surface text-foreground transition-all duration-300 ease-in-out ${isMenuOpen ? "translate-x-0 opacity-100 visible" : "-translate-x-full opacity-0 invisible"}`}
+        className={`fixed top-0 inset-0 h-dvh w-70 z-51 bg-surface text-foreground transition-all duration-300 ease-in-out ${isMenuOpen ? "translate-x-0 opacity-100 visible" : "-translate-x-full opacity-0 invisible"}`}
       >
         <div>
           {/* Top */}

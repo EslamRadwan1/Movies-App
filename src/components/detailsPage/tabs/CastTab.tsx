@@ -50,14 +50,14 @@ export default function CastTab({ cast }: CastTabProps) {
               title={
                 actor.character ||
                 (actor.roles
-                  ? (actor.roles[0].character ?? "Unknown")
+                  ? (actor.roles[0].character || "Unknown")
                   : "Unknown")
               }
               className="text-[11px] text-muted-foreground line-clamp-1"
             >
               {actor.character ||
                 (actor.roles
-                  ? (actor.roles[0].character ?? "Unknown")
+                  ? (actor.roles[0].character || "Unknown")
                   : "Unknown")}
             </span>
           </div>

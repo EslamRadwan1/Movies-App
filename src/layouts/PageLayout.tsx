@@ -4,6 +4,7 @@ import Navbar from "../components/navbar/Navbar";
 import NavigationLoader from "../components/loaders/NavigationLoader";
 import hideAppLoader from "../utils/hideAppLoader";
 import Footer from "../components/footer/Footer";
+import SearchModal from "../components/SearchModal/SearchModal";
 
 export default function PageLayout() {
   const { pathname } = useLocation();
@@ -52,6 +53,8 @@ export default function PageLayout() {
       >
         <Footer />
       </footer>
+
+      <SearchModal />
     </>
   );
 }

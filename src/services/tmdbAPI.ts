@@ -12,6 +12,7 @@ import type {
   TypesOfTvShows,
 } from "../types/tvShow";
 import type { PersonDetails, PersonResponse } from "../types/person";
+import type { SearchParams, SearchResponse } from "../types/Search";
 
 type pageArg = {
   page?: number;
@@ -75,6 +76,16 @@ export const tmdbApi = createApi({
       query: (person_id) =>
         `person/${person_id}?append_to_response=combined_credits,images&language=en-US`,
     }),
+    searchMulti: builder.query<SearchResponse, SearchParams>({
+      query: ({ query, page = 1 }) => ({
+        url: "search/multi",
+        params: {
+          query,
+          language: "en-US",
+          page,
+        },
+      }),
+    }),
   }),
 });
 
@@ -87,4 +98,5 @@ export const {
   useGetTvShowByIdQuery,
   useGetTvShowEpisodesBySeasonQuery,
   useGetPersonByIdQuery,
+  useSearchMultiQuery,
 } = tmdbApi;
