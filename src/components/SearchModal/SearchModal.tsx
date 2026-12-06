@@ -137,7 +137,7 @@ export default function SearchModal() {
             >
               <span className="flex items-center gap-2">
                 <Search size={18} />
-                View all results for {debouncedQuery}
+                View all results for "{debouncedQuery}"
               </span>
               <ChevronRight size={18} />
             </button>
