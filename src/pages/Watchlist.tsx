@@ -7,9 +7,6 @@ import MovieCard from "../components/cards/MovieCard";
 import PersonCard from "../components/cards/PersonCard";
 import EmptyContent from "../components/ui/EmptyContent";
 import img from "../assets/emptywatchlist.svg";
-import type { Movie } from "../types/movie";
-import type { TvShow } from "../types/tvShow";
-import type { Person } from "../types/person";
 import { motion } from "motion/react";
 import { pageVariants, staggerItemVariants } from "../animations/variants";
 
@@ -32,7 +29,7 @@ export default function Watchlist() {
       {/* Content */}
       {watchlistItems.length > 0 ? (
         <GridPageCards>
-          {watchlistItems.map((item: Movie | TvShow | Person) => {
+          {watchlistItems.map((item) => {
             if (item.media_type === "movie" || item.media_type === "tv") {
               return (
                 <MovieCard

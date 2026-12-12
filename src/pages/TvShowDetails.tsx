@@ -47,19 +47,15 @@ export default function TvShowDetails() {
     if (isInWatchlist && data)
       dispatch(
         removeFromWatchlist({
-          id: data.id,
+          ...data,
           media_type: "tv",
         }),
       );
     else if (data)
       dispatch(
         addToWatchlist({
-          id: data.id,
+          ...data,
           media_type: "tv",
-          name: data.name,
-          poster_path: data.poster_path,
-          first_air_date: data.first_air_date,
-          vote_average: data.vote_average,
         }),
       );
   };
@@ -68,12 +64,8 @@ export default function TvShowDetails() {
     if (data)
       dispatch(
         addToHistory({
-          id: data.id,
+          ...data,
           media_type: "tv",
-          name: data.name,
-          poster_path: data.poster_path,
-          first_air_date: data.first_air_date,
-          vote_average: data.vote_average,
           visitedAt: Date.now(),
         }),
       );

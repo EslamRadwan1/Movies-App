@@ -42,19 +42,15 @@ export default function MovieDetails() {
     if (isInWatchlist && data)
       dispatch(
         removeFromWatchlist({
-          id: data.id,
+          ...data,
           media_type: "movie",
         }),
       );
     else if (data)
       dispatch(
         addToWatchlist({
-          id: data.id,
+          ...data,
           media_type: "movie",
-          title: data.title,
-          poster_path: data.poster_path,
-          release_date: data.release_date,
-          vote_average: data.vote_average,
         }),
       );
   };
@@ -63,12 +59,8 @@ export default function MovieDetails() {
     if (data)
       dispatch(
         addToHistory({
-          id: data.id,
+          ...data,
           media_type: "movie",
-          title: data.title,
-          poster_path: data.poster_path,
-          release_date: data.release_date,
-          vote_average: data.vote_average,
           visitedAt: Date.now(),
         }),
       );

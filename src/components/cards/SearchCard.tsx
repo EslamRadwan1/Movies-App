@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import type { Search } from "../../types/Search";
 import noImg from "../../assets/no-img.webp";
 import { useAppDispatch } from "../../app/hooks";
-import { addToSearchHistory } from "../../features/SearchHistory/SearchHistorySlice";
+import { addToSearchHistory } from "../../features/SearchHistory/searchHistorySlice";
 import { ChevronRight, Star, TrendingUp } from "lucide-react";
 import useSearch from "../../hooks/useSearch";
 

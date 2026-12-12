@@ -5,7 +5,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { useSearchMultiQuery } from "../../services/tmdbAPI";
 import useDebounce from "../../hooks/useDebounce";
 import { useAppDispatch } from "../../app/hooks";
-import { addToSearchHistory } from "../../features/SearchHistory/SearchHistorySlice";
+import { addToSearchHistory } from "../../features/SearchHistory/searchHistorySlice";
 import RecentSearch from "./RecentSearch";
 import NoResults from "./NoResults";
 import SearchCard from "../cards/SearchCard";

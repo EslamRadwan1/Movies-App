@@ -1,15 +1,17 @@
-export type HistoryItems = {
-  id: number;
-  media_type: "movie" | "tv" | "person";
-  title?: string;
-  original_title?: string;
-  name?: string;
-  original_name?: string;
-  poster_path?: string | null;
-  profile_path?: string | null;
-  release_date?: string;
-  first_air_date?: string;
-  vote_average?: number;
-  popularity?: number;
-  visitedAt: number;
-};
+import type { Movie } from "./movie";
+import type { TvShow } from "./tvShow";
+import type { Person } from "./person";
+
+export type HistoryItems =
+  | (Movie & {
+      media_type: "movie";
+      visitedAt: number;
+    })
+  | (TvShow & {
+      media_type: "tv";
+      visitedAt: number;
+    })
+  | (Person & {
+      media_type: "person";
+      visitedAt: number;
+    });

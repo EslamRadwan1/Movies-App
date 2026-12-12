@@ -48,18 +48,15 @@ export default function PersonDetails() {
     if (isInWatchlist && data)
       dispatch(
         removeFromWatchlist({
-          id: data.id,
+          ...data,
           media_type: "person",
         }),
       );
     else if (data)
       dispatch(
         addToWatchlist({
-          id: data.id,
+          ...data,
           media_type: "person",
-          name: data.name,
-          profile_path: data.profile_path,
-          popularity: data.popularity,
         }),
       );
   };
@@ -68,11 +65,8 @@ export default function PersonDetails() {
     if (data)
       dispatch(
         addToHistory({
-          id: data.id,
+          ...data,
           media_type: "person",
-          name: data.name,
-          profile_path: data.profile_path,
-          popularity: data.popularity,
           visitedAt: Date.now(),
         }),
       );

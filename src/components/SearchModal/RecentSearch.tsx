@@ -1,7 +1,7 @@
 import { RotateCcwClock, X } from "lucide-react";
 import { useAppDispatch, useAppSelector } from "../../app/hooks";
 import NoResults from "./NoResults";
-import { removeFromSearchHistory } from "../../features/SearchHistory/SearchHistorySlice";
+import { removeFromSearchHistory } from "../../features/SearchHistory/searchHistorySlice";
 
 type RecentSearchProps = {
   onItemClick: (item: string) => void;

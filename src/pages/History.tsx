@@ -5,9 +5,6 @@ import Heading from "../components/ui/Heading";
 import GridPageCards from "../components/ui/GridPageCards";
 import MovieCard from "../components/cards/MovieCard";
 import PersonCard from "../components/cards/PersonCard";
-import type { Movie } from "../types/movie";
-import type { TvShow } from "../types/tvShow";
-import type { Person } from "../types/person";
 import { clearHistory } from "../features/history/historySlice";
 import EmptyContent from "../components/ui/EmptyContent";
 import img from "../assets/emptyhistory.svg";
@@ -54,7 +51,7 @@ export default function History() {
             </span>
           </div>
           <GridPageCards>
-            {histroyItems.map((item: Movie | TvShow | Person) => {
+            {histroyItems.map((item) => {
               if (item.media_type === "movie" || item.media_type === "tv") {
                 return (
                   <MovieCard
