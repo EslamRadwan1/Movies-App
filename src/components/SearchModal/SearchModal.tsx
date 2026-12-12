@@ -11,6 +11,8 @@ import NoResults from "./NoResults";
 import SearchCard from "../cards/SearchCard";
 import { useLocation, useNavigate } from "react-router-dom";
 import SkeletonSearchCard from "../loaders/SkeletonSearchCard";
+import { motion } from "motion/react";
+import { modalVariants, backdropVariants } from "../../animations/variants";
 
 export default function SearchModal() {
   const { pathname } = useLocation();
@@ -57,7 +59,13 @@ export default function SearchModal() {
 
   return (
     <>
-      <div className="fixed z-51 left-1/2 top-25 -translate-x-1/2 w-189.5 max-w-[90%] rounded-lg bg-surface-muted divide-y divide-border">
+      <motion.div
+        variants={modalVariants}
+        initial="hidden"
+        animate="visible"
+        exit="exit"
+        className="fixed z-51 left-1/2 top-25 -translate-x-1/2 w-189.5 max-w-[90%] rounded-lg bg-surface-muted divide-y divide-border"
+      >
         {/* Header */}
         <form
           onSubmit={handleSubmit}
@@ -149,8 +157,13 @@ export default function SearchModal() {
             Search within <span className="font-bold">TMDB API</span>
           </p>
         </div>
-      </div>
-      <Backdrop isShown={isSearchOpen} zIndex={50} onClick={closeSearch} />
+      </motion.div>
+      <Backdrop
+        variants={backdropVariants}
+        isShown={isSearchOpen}
+        zIndex={50}
+        onClick={closeSearch}
+      />
     </>
   );
 }

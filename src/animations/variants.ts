@@ -108,3 +108,49 @@ export const staggerItemVariants: Variants = {
     },
   },
 };
+
+// Modal Animation
+export const modalVariants: Variants = {
+  hidden: {
+    opacity: 0,
+    scale: 0.97,
+    y: -8,
+  },
+  visible: {
+    opacity: 1,
+    scale: 1,
+    y: 0,
+    transition: {
+      duration: 0.25,
+      ease: "easeOut",
+    },
+  },
+  exit: {
+    opacity: 0,
+    scale: 0.98,
+    y: -5,
+    transition: {
+      duration: 0.18,
+      ease: "easeIn",
+    },
+  },
+};
+
+// Backdrop Animation
+export const backdropVariants: Variants = {
+  hidden: {
+    opacity: 0,
+  },
+  visible: {
+    opacity: 1,
+    transition: {
+      duration: 0.2,
+    },
+  },
+  exit: {
+    opacity: 0,
+    transition: {
+      duration: 0.2,
+    },
+  },
+};
