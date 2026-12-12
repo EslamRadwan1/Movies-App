@@ -1,10 +1,12 @@
 import { useEffect, useLayoutEffect, useState } from "react";
+import { Suspense } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import Navbar from "../components/navbar/Navbar";
 import NavigationLoader from "../components/loaders/NavigationLoader";
 import hideAppLoader from "../utils/hideAppLoader";
 import Footer from "../components/footer/Footer";
 import SearchModal from "../components/SearchModal/SearchModal";
+import AppLoader from "../components/loaders/AppLoader";
 
 export default function PageLayout() {
   const { pathname } = useLocation();
@@ -45,7 +47,9 @@ export default function PageLayout() {
       </header>
 
       <main className="">
-        <Outlet />
+        <Suspense fallback={<AppLoader />}>
+          <Outlet />
+        </Suspense>
       </main>
 
       <footer

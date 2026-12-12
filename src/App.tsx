@@ -1,19 +1,24 @@
+import { lazy } from "react";
 import { Route, Routes, useLocation } from "react-router-dom";
+import { AnimatePresence } from "motion/react";
+
 import "./App.css";
 import PageLayout from "./layouts/PageLayout";
+
 import Home from "./pages/Home";
-import MoviesWrapper from "./pages/MoviesWrapper";
-import MovieDetailsWrapper from "./pages/MovieDetailsWrapper";
-import Trending from "./pages/Trending";
-import People from "./pages/People";
-import NotFound from "./pages/NotFound";
-import TvShowsWrapper from "./pages/TvShowsWrapper";
-import TvShowDetailsWrapper from "./pages/TvShowDetailsWrapper";
-import Watchlist from "./pages/Watchlist";
-import History from "./pages/History";
-import SearchPageWrapper from "./pages/SearchPageWrapper";
-import PersonDetailsWrapper from "./pages/PersonDetailsWrapper";
-import { AnimatePresence } from "motion/react";
+
+// Lazy Pages
+const MoviesWrapper = lazy(() => import("./pages/MoviesWrapper"));
+const MovieDetailsWrapper = lazy(() => import("./pages/MovieDetailsWrapper"));
+const TvShowsWrapper = lazy(() => import("./pages/TvShowsWrapper"));
+const TvShowDetailsWrapper = lazy(() => import("./pages/TvShowDetailsWrapper"));
+const People = lazy(() => import("./pages/People"));
+const PersonDetailsWrapper = lazy(() => import("./pages/PersonDetailsWrapper"));
+const Trending = lazy(() => import("./pages/Trending"));
+const Watchlist = lazy(() => import("./pages/Watchlist"));
+const History = lazy(() => import("./pages/History"));
+const SearchPageWrapper = lazy(() => import("./pages/SearchPageWrapper"));
+const NotFound = lazy(() => import("./pages/NotFound"));
 
 function App() {
   const location = useLocation();
