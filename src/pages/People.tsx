@@ -10,6 +10,8 @@ import PersonCard from "../components/cards/PersonCard";
 import Pagination from "../components/ui/Pagination";
 import SkeletonPage from "../components/loaders/SkeletonPage";
 import NotFound from "./NotFound";
+import { motion } from "motion/react";
+import { pageVariants, staggerItemVariants } from "../animations/variants";
 
 export default function People() {
   const {
@@ -43,7 +45,13 @@ export default function People() {
   if (isLoading) return <SkeletonPage />;
 
   return (
-    <section className="page-settings">
+    <motion.section
+      variants={pageVariants}
+      initial="hidden"
+      animate="visible"
+      exit="exit"
+      className="page-settings"
+    >
       {/* Breadcrumb */}
       <Breadcrumb />
 
@@ -53,7 +61,11 @@ export default function People() {
       {/* Content */}
       <GridPageCards>
         {data?.results.map((person) => (
-          <PersonCard key={person.id} item={person} />
+          <PersonCard
+            key={person.id}
+            item={person}
+            variants={staggerItemVariants}
+          />
         ))}
       </GridPageCards>
 
@@ -67,6 +79,6 @@ export default function People() {
         backwardTenPage={handleBackwardTenPage}
         goToPage={handleGoToPage}
       />
-    </section>
+    </motion.section>
   );
 }

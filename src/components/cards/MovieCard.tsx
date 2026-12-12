@@ -4,10 +4,13 @@ import type { TvShow } from "../../types/tvShow";
 import noImg from "../../assets/no-img.webp";
 import { Link } from "react-router-dom";
 import { useAppSelector } from "../../app/hooks";
+import type { Variants } from "motion/react";
+import { motion } from "motion/react";
 
 type MovieCardProps = {
   item: Movie | TvShow;
   media_type?: "movie" | "tv";
+  variants?: Variants;
 };
 
 const getReleaseYear = (dateString?: string): string => {
@@ -15,7 +18,11 @@ const getReleaseYear = (dateString?: string): string => {
   return dateString.split("-")[0];
 };
 
-export default function MovieCard({ item, media_type }: MovieCardProps) {
+export default function MovieCard({
+  item,
+  media_type,
+  variants,
+}: MovieCardProps) {
   const title =
     (item.media_type || media_type) === "movie"
       ? (item as Movie).title
@@ -44,7 +51,10 @@ export default function MovieCard({ item, media_type }: MovieCardProps) {
   );
 
   return (
-    <article className="group rounded-lg overflow-hidden cursor-pointer transition-all duration-300 hover:drop-shadow-md select-none">
+    <motion.article
+      variants={variants}
+      className="group rounded-lg overflow-hidden cursor-pointer transition-all duration-300 hover:drop-shadow-md select-none"
+    >
       <Link to={`/${typeForNavigate}/details/${item.id}`}>
         {/* Poster */}
         <div className="relative aspect-2/3 overflow-hidden bg-surface-highest">
@@ -110,6 +120,6 @@ export default function MovieCard({ item, media_type }: MovieCardProps) {
           </div>
         </div>
       </Link>
-    </article>
+    </motion.article>
   );
 }

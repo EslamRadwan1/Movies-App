@@ -11,6 +11,8 @@ import { useEffect, useLayoutEffect } from "react";
 import usePagination from "../hooks/usePagination";
 import SkeletonPage from "../components/loaders/SkeletonPage";
 import NotFound from "./NotFound";
+import { motion } from "motion/react";
+import { pageVariants, staggerItemVariants } from "../animations/variants";
 
 export default function Movies() {
   const {
@@ -54,7 +56,13 @@ export default function Movies() {
   if (isLoading) return <SkeletonPage />;
 
   return (
-    <section className="page-settings">
+    <motion.section
+      variants={pageVariants}
+      initial="hidden"
+      animate="visible"
+      exit="exit"
+      className="page-settings"
+    >
       {/* Breadcrumb */}
       <Breadcrumb />
 
@@ -64,7 +72,12 @@ export default function Movies() {
       {/* Content */}
       <GridPageCards>
         {data?.results.map((movie) => (
-          <MovieCard key={movie.id} item={movie} media_type="movie" />
+          <MovieCard
+            key={movie.id}
+            item={movie}
+            media_type="movie"
+            variants={staggerItemVariants}
+          />
         ))}
       </GridPageCards>
 
@@ -78,6 +91,6 @@ export default function Movies() {
         backwardTenPage={handleBackwardTenPage}
         goToPage={handleGoToPage}
       />
-    </section>
+    </motion.section>
   );
 }

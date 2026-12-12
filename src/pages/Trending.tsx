@@ -10,6 +10,8 @@ import { useLocation } from "react-router-dom";
 import Pagination from "../components/ui/Pagination";
 import SkeletonPage from "../components/loaders/SkeletonPage";
 import NotFound from "./NotFound";
+import { motion } from "motion/react";
+import { pageVariants, staggerItemVariants } from "../animations/variants";
 
 export default function Trending() {
   const {
@@ -43,7 +45,13 @@ export default function Trending() {
   if (isLoading) return <SkeletonPage />;
 
   return (
-    <section className="page-settings">
+    <motion.section
+      variants={pageVariants}
+      initial="hidden"
+      animate="visible"
+      exit="exit"
+      className="page-settings"
+    >
       {/* Breadcrumb */}
       <Breadcrumb />
 
@@ -53,7 +61,7 @@ export default function Trending() {
       {/* Content */}
       <GridPageCards>
         {data?.results.map((item) => (
-          <MovieCard key={item.id} item={item} />
+          <MovieCard key={item.id} item={item} variants={staggerItemVariants} />
         ))}
       </GridPageCards>
 
@@ -67,6 +75,6 @@ export default function Trending() {
         backwardTenPage={handleBackwardTenPage}
         goToPage={handleGoToPage}
       />
-    </section>
+    </motion.section>
   );
 }

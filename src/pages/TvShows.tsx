@@ -11,6 +11,8 @@ import MovieCard from "../components/cards/MovieCard";
 import Pagination from "../components/ui/Pagination";
 import SkeletonPage from "../components/loaders/SkeletonPage";
 import NotFound from "./NotFound";
+import { motion } from "motion/react";
+import { pageVariants, staggerItemVariants } from "../animations/variants";
 
 export default function TvShows() {
   const {
@@ -53,7 +55,13 @@ export default function TvShows() {
   if (isLoading) return <SkeletonPage />;
 
   return (
-    <section className="page-settings">
+    <motion.section
+      variants={pageVariants}
+      initial="hidden"
+      animate="visible"
+      exit="exit"
+      className="page-settings"
+    >
       {/* Breadcrumb */}
       <Breadcrumb />
 
@@ -63,7 +71,12 @@ export default function TvShows() {
       {/* Content */}
       <GridPageCards>
         {data?.results.map((tvShow) => (
-          <MovieCard key={tvShow.id} item={tvShow} media_type="tv" />
+          <MovieCard
+            key={tvShow.id}
+            item={tvShow}
+            media_type="tv"
+            variants={staggerItemVariants}
+          />
         ))}
       </GridPageCards>
 
@@ -77,6 +90,6 @@ export default function TvShows() {
         backwardTenPage={handleBackwardTenPage}
         goToPage={handleGoToPage}
       />
-    </section>
+    </motion.section>
   );
 }

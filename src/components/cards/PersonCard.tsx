@@ -3,12 +3,15 @@ import type { Person } from "../../types/person";
 import noImg from "../../assets/no-img.webp";
 import { Link } from "react-router-dom";
 import { useAppSelector } from "../../app/hooks";
+import type { Variants } from "motion/react";
+import { motion } from "motion/react";
 
 type PersonCardProps = {
   item: Person;
+  variants?: Variants;
 };
 
-export default function PersonCard({ item }: PersonCardProps) {
+export default function PersonCard({ item, variants }: PersonCardProps) {
   const poster = item.profile_path
     ? `https://image.tmdb.org/t/p/h632${item.profile_path}`
     : noImg;
@@ -25,7 +28,10 @@ export default function PersonCard({ item }: PersonCardProps) {
   );
 
   return (
-    <article className="group rounded-lg overflow-hidden cursor-pointer hover:drop-shadow-lg select-none">
+    <motion.article
+      variants={variants}
+      className="group rounded-lg overflow-hidden cursor-pointer hover:drop-shadow-lg select-none"
+    >
       <Link to={`/person/popular/details/${item.id}`}>
         {/* Poster */}
         <div className="relative aspect-2/3 overflow-hidden bg-surface-highest">
@@ -77,6 +83,6 @@ export default function PersonCard({ item }: PersonCardProps) {
           </div>
         </div>
       </Link>
-    </article>
+    </motion.article>
   );
 }
