@@ -11,6 +11,8 @@ import SkeletonPage from "../components/loaders/SkeletonPage";
 import NotFound from "./NotFound";
 import emptyResult from "../assets/emptysearch.svg";
 import EmptyContent from "../components/ui/EmptyContent";
+import { motion } from "motion/react";
+import { pageVariants, staggerItemVariants } from "../animations/variants";
 
 export default function SearchPage() {
   const {
@@ -34,7 +36,13 @@ export default function SearchPage() {
   if (isError) return <NotFound />;
 
   return (
-    <section className="page-settings">
+    <motion.section
+      variants={pageVariants}
+      initial="hidden"
+      animate="visible"
+      exit="exit"
+      className="page-settings"
+    >
       {data?.results.length ? (
         <>
           {/* Page Heading */}
@@ -50,6 +58,7 @@ export default function SearchPage() {
                   <PersonCard
                     key={`${item.media_type}-${item.id}`}
                     item={item}
+                    variants={staggerItemVariants}
                   />
                 );
               }
@@ -59,6 +68,7 @@ export default function SearchPage() {
                     key={`${item.media_type}-${item.id}`}
                     item={item}
                     media_type={item.media_type}
+                    variants={staggerItemVariants}
                   />
                 );
               }
@@ -81,6 +91,6 @@ export default function SearchPage() {
           description={`No results found for "${theQuery}"`}
         />
       )}
-    </section>
+    </motion.section>
   );
 }

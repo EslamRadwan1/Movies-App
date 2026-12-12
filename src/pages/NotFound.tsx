@@ -1,11 +1,19 @@
 import { useNavigate } from "react-router-dom";
 import FuzzyText from "../components/ui/FuzzyText";
+import { motion } from "motion/react";
+import { pageVariants } from "../animations/variants";
 
 export default function NotFound() {
   const navigate = useNavigate();
 
   return (
-    <div className="page-settings mt-0 h-dvh flex flex-col items-center justify-center text-muted-foreground">
+    <motion.div
+      variants={pageVariants}
+      initial="hidden"
+      animate="visible"
+      exit="exit"
+      className="page-settings mt-0 h-dvh flex flex-col items-center justify-center text-muted-foreground"
+    >
       <FuzzyText
         colorSplit={1}
         trigger="hover"
@@ -63,6 +71,6 @@ export default function NotFound() {
       >
         Take Me Home
       </button>
-    </div>
+    </motion.div>
   );
 }
