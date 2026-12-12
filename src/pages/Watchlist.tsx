@@ -10,11 +10,19 @@ import img from "../assets/emptywatchlist.svg";
 import type { Movie } from "../types/movie";
 import type { TvShow } from "../types/tvShow";
 import type { Person } from "../types/person";
+import { motion } from "motion/react";
+import { pageVariants, staggerItemVariants } from "../animations/variants";
 
 export default function Watchlist() {
   const watchlistItems = useAppSelector((state) => state.watchlist);
   return (
-    <section className="page-settings">
+    <motion.section
+      variants={pageVariants}
+      initial="hidden"
+      animate="visible"
+      exit="exit"
+      className="page-settings"
+    >
       {/* Breadcrumb */}
       <Breadcrumb />
 
@@ -31,11 +39,18 @@ export default function Watchlist() {
                   key={item.id}
                   item={item}
                   media_type={item.media_type}
+                  variants={staggerItemVariants}
                 />
               );
             }
             if (item.media_type === "person") {
-              return <PersonCard key={item.id} item={item} />;
+              return (
+                <PersonCard
+                  key={item.id}
+                  item={item}
+                  variants={staggerItemVariants}
+                />
+              );
             }
           })}
         </GridPageCards>
@@ -45,6 +60,6 @@ export default function Watchlist() {
           description="Your watchlist is empty. Add movies, TV shows, and people to your watchlist to keep track of what you want to watch or follow."
         />
       )}
-    </section>
+    </motion.section>
   );
 }

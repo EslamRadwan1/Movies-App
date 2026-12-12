@@ -11,6 +11,8 @@ import type { Person } from "../types/person";
 import { clearHistory } from "../features/history/historySlice";
 import EmptyContent from "../components/ui/EmptyContent";
 import img from "../assets/emptyhistory.svg";
+import { motion } from "motion/react";
+import { pageVariants, staggerItemVariants } from "../animations/variants";
 
 export default function History() {
   const histroyItems = useAppSelector((state) => state.history);
@@ -19,7 +21,13 @@ export default function History() {
   const handleClearHistory = () => dispatch(clearHistory());
 
   return (
-    <section className="page-settings">
+    <motion.section
+      variants={pageVariants}
+      initial="hidden"
+      animate="visible"
+      exit="exit"
+      className="page-settings"
+    >
       {/* Breadcrumb */}
       <Breadcrumb />
 
@@ -53,11 +61,18 @@ export default function History() {
                     key={item.id}
                     item={item}
                     media_type={item.media_type}
+                    variants={staggerItemVariants}
                   />
                 );
               }
               if (item.media_type === "person") {
-                return <PersonCard key={item.id} item={item} />;
+                return (
+                  <PersonCard
+                    key={item.id}
+                    item={item}
+                    variants={staggerItemVariants}
+                  />
+                );
               }
             })}
           </GridPageCards>
@@ -68,6 +83,6 @@ export default function History() {
           description="Your viewing history is empty. Movies, TV shows, and people you visit will appear here so you can easily find them again."
         />
       )}
-    </section>
+    </motion.section>
   );
 }
