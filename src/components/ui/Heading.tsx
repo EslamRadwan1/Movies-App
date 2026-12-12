@@ -1,3 +1,6 @@
+import { motion } from "motion/react";
+import { fadeUpVariants } from "../../animations/variants";
+
 type HeadingProps = {
   icon: React.ReactNode;
   title: string;
@@ -8,11 +11,17 @@ type HeadingProps = {
 export default function Heading({
   icon,
   title,
-  withViewBtn,
+  withViewBtn = false,
   onViewBtnClick,
 }: HeadingProps) {
   return (
-    <div className="flex items-center justify-between mb-5">
+    <motion.div
+      variants={fadeUpVariants}
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, amount: "all" }}
+      className="flex items-center justify-between mb-5"
+    >
       <div title={title} className="flex items-center gap-3 shrink-0 flex-1">
         {/* icon */}
         {icon}
@@ -30,6 +39,6 @@ export default function Heading({
           View All
         </button>
       )}
-    </div>
+    </motion.div>
   );
 }

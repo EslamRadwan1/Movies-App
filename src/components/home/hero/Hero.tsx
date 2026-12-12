@@ -4,6 +4,11 @@ import GridMotion from "../../ui/GridMotion";
 import SearchBar from "./SearchBar";
 import hideAppLoader from "../../../utils/hideAppLoader";
 import AppLoader from "../../loaders/AppLoader";
+import { motion } from "motion/react";
+import {
+  heroContentVariants,
+  heroItemVariants,
+} from "../../../animations/variants";
 
 export default function Hero() {
   const { data, isLoading, isError } = useGetTrendingAllQuery({ page: 1 });
@@ -47,16 +52,27 @@ export default function Hero() {
       />
 
       {/* Conent */}
-      <div className="absolute top-1/2 left-1/2 -translate-1/2 z-2 w-full text-center space-y-5">
-        <h1 className="text-4xl sm:text-5xl font-black text-charcoal">
+      <motion.div
+        variants={heroContentVariants}
+        initial="hidden"
+        animate="visible"
+        className="absolute top-1/2 left-1/2 -translate-1/2 z-2 w-full text-center space-y-5"
+      >
+        <motion.h1
+          variants={heroItemVariants}
+          className="text-4xl sm:text-5xl font-black text-charcoal"
+        >
           Your Next Movie Awaits
-        </h1>
-        <p className="w-[70%] mx-auto text-xs sm:text-sm text-white/80">
+        </motion.h1>
+        <motion.p
+          variants={heroItemVariants}
+          className="w-[70%] mx-auto text-xs sm:text-sm text-white/80"
+        >
           Search, explore, and discover the perfect movie for your next watch.
-        </p>
+        </motion.p>
         {/* Search */}
-        <SearchBar />
-      </div>
+        <SearchBar variants={heroItemVariants} />
+      </motion.div>
 
       {/* Discover Arrow */}
       <a
