@@ -1,4 +1,4 @@
-# Movie App
+# Movie App [CemaWay]
 
 A responsive movie and TV discovery application built with **React,
 TypeScript, Redux Toolkit Query, and the TMDB API**. Browse trending
@@ -7,6 +7,10 @@ across TMDB, and keep a personal watchlist and browsing history.
 
 > Movie App is a portfolio project and is not affiliated with or
 > endorsed by TMDB.
+
+## Live Demo
+
+🚀 **[Explore Movie App](https://movies-app-taupe-xi.vercel.app/)**
 
 ## Features
 
@@ -45,6 +49,27 @@ across TMDB, and keep a personal watchlist and browsing history.
 -   **Swiper**
 -   **Lucide React**
 -   **TMDB API**
+
+## Screenshots
+
+### Home Page
+<img width="1280" height="795" alt="CemaWay-home" src="https://github.com/user-attachments/assets/5c91aa97-0620-4947-bea3-c5c46d307f66" />
+
+### Movies Page
+<img width="1412" height="865" alt="CemaWay-movies" src="https://github.com/user-attachments/assets/56a086e3-2cf7-4061-8fc0-09a31bd0a01b" />
+
+### Movie Details
+<img width="1276" height="802" alt="CemaWay-moviesDetails" src="https://github.com/user-attachments/assets/f88ad8db-de82-48e9-8df8-ab393cc1f0a3" />
+
+### Recent Search
+<img width="1253" height="769" alt="CemaWay-recentSearch" src="https://github.com/user-attachments/assets/5a6aba2a-f601-4aaa-891f-6f9274093ab5" />
+
+### Search
+<img width="1278" height="783" alt="CemaWay-search" src="https://github.com/user-attachments/assets/8f849bb0-886e-425a-9c1a-43aa62fab21a" />
+
+### History
+<img width="1280" height="792" alt="CemaWay-history" src="https://github.com/user-attachments/assets/a5fb0b27-c688-4842-94e5-fd11259aa9e8" />
+
 
 ## Getting Started
 
@@ -164,6 +189,7 @@ This product uses the TMDB API but is not endorsed or certified by TMDB.
 **Eslam Mohamed Abdelsalam**
 
 -   GitHub: [@EslamRadwan1](https://github.com/EslamRadwan1)
+-   LinkedIn: [@EslamRadwan](https://www.linkedin.com/in/eslam-mohamed-radwan)
 -   Project Repository:
     [Movies-App](https://github.com/EslamRadwan1/Movies-App)
 
