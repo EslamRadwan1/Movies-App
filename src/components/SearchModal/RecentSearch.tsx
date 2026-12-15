@@ -31,7 +31,7 @@ export default function RecentSearch({ onItemClick }: RecentSearchProps) {
                   onClick={() => onItemClick(item)}
                   className="flex-1 flex items-center gap-3 px-6 py-4 text-muted-foreground text-left overflow-hidden text-ellipsis cursor-pointer"
                 >
-                  <RotateCcwClock size={20} />
+                  <RotateCcwClock size={20} className="shrink-0" />
                   {item}
                 </button>
                 <button

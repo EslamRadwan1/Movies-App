@@ -82,7 +82,7 @@ export default function SearchModal() {
             autoFocus
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search movies, TV shows, people..."
-            className="flex-1 h-full text- outline-none"
+            className="flex-1 h-full outline-none"
           />
 
           {/* esc Btn */}
@@ -143,11 +143,11 @@ export default function SearchModal() {
               onClick={handleViewAllClick}
               className="flex items-center justify-between w-full p-2 cursor-pointer transition-all duration-200 text-accent bg-surface hover:bg-surface-container"
             >
-              <span className="flex items-center gap-2">
-                <Search size={18} />
+              <span className="flex items-center gap-2 text-sm">
+                <Search size={16} className="shrink-0" />
                 View all results for "{debouncedQuery}"
               </span>
-              <ChevronRight size={18} />
+              <ChevronRight size={18} className="shrink-0" />
             </button>
           )}
 
